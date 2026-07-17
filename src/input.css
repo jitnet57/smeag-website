@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    max-width: 100%;
+  }
+  /* Fluid responsive typography — carried over from the original index.html */
+  h1 {
+    font-size: clamp(32px, 4.6vw, 50px) !important;
+    line-height: 1.15 !important;
+  }
+  h2 {
+    font-size: clamp(23px, 2.6vw, 30px) !important;
+  }
+  h2.fluid-display {
+    font-size: clamp(30px, 3.8vw, 46px) !important;
+    line-height: 1.15 !important;
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(229, 231, 235, 0.5);
+  }
+
+  /* ===== Status badge system =====
+     The blueprint is fundamentally a document about *what exists now vs. what is planned*.
+     Promoted to a site-wide vocabulary so every asset declares its state. */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded font-label-caps text-label-caps uppercase tracking-wider;
+  }
+  .badge-operating {
+    @apply bg-primary-container text-on-primary-container;
+  }
+  .badge-construction {
+    @apply bg-error-container text-on-error-container;
+  }
+  .badge-reserved {
+    @apply bg-secondary-container text-on-secondary-container;
+  }
+  .badge-soon {
+    @apply bg-surface-container-high text-secondary;
+  }
+
+  /* ===== Photo slot =====
+     images/ is empty — no photography has been delivered yet. Rather than ship broken
+     <img> tags, every image position renders as a labelled slot naming the shot it needs.
+     Replace with a real <img> as assets arrive. */
+  .photo-slot {
+    @apply relative flex flex-col items-center justify-center gap-2 bg-surface-container text-secondary overflow-hidden text-center px-4;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(127, 118, 99, 0.05) 10px,
+      rgba(127, 118, 99, 0.05) 20px
+    );
+  }
+  .photo-slot-label {
+    @apply font-caption text-[11px] uppercase tracking-wider opacity-70 max-w-[26ch] leading-snug;
+  }
+
+  .card {
+    @apply bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden transition-all;
+  }
+  .card-hover {
+    @apply hover:border-primary-container hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-primary-container text-on-primary-container px-6 md:px-8 py-3.5 md:py-4 font-label-caps text-label-caps uppercase tracking-widest rounded shadow-sm hover:-translate-y-0.5 transition-all;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center border border-outline text-on-surface px-6 md:px-8 py-3.5 md:py-4 font-label-caps text-label-caps uppercase tracking-widest rounded hover:bg-surface-container transition-all;
+  }
+  .container-max {
+    @apply max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop;
+  }
+  .section {
+    @apply py-14 md:py-section-gap;
+  }
+  .eyebrow {
+    @apply inline-block font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase mb-stack-md;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMG Group — B안: 블루프린트 다크 테크</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e2239;          /* 블루프린트 네이비 */
+  --bg2:#132c47;
+  --line:rgba(140,180,220,.22);
+  --grid:rgba(140,180,220,.08);
+  --sky:#7fb4e8;         /* 도면 라인 블루 */
+  --cyan:#4fd1d9;        /* 포인트 시안 */
+  --amber:#e8a13d;       /* 경고/강조 오렌지 */
+  --txt:#e8f1fa;
+  --mut:#8fa9c4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+header{position:sticky;top:0;z-index:50;background:rgba(14,34,57,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:900;font-size:20px;letter-spacing:2px}
+.logo span{color:var(--cyan);font-size:10px;display:block;letter-spacing:3px;font-weight:400}
+.menu{display:flex;gap:26px;font-size:13.5px;color:var(--mut)}
+.menu a:hover{color:var(--cyan)}
+.lang{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:5px 10px;color:var(--mut)}
+@media(max-width:900px){.menu{display:none}}
+
+.hero{padding:110px 0 80px;position:relative}
+.hero .tag{display:inline-block;border:1px solid var(--cyan);color:var(--cyan);font-size:11px;letter-spacing:3px;padding:6px 14px;margin-bottom:26px}
+.hero h1{font-size:50px;font-weight:900;line-height:1.25;max-width:720px}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{margin:22px 0 36px;color:var(--mut);max-width:540px;font-weight:300;font-size:16.5px}
+.btn{display:inline-block;padding:13px 30px;font-weight:700;font-size:14px}
+.btn-c{background:var(--cyan);color:#06202c;margin-right:12px}
+.btn-o{border:1px solid var(--line);color:var(--txt)}
+.coord{position:absolute;right:24px;top:100px;text-align:right;color:var(--mut);font-size:11px;line-height:2;opacity:.7}
+@media(max-width:900px){.hero h1{font-size:34px}.coord{display:none}}
+
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(19,44,71,.5)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:26px 10px;text-align:center;border-left:1px dashed var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:30px;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--mut);letter-spacing:1px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}}
+
+section{padding:84px 0}
+.sec-num{color:var(--amber);font-size:12px;letter-spacing:2px;margin-bottom:10px}
+h2{font-size:32px;font-weight:900;margin-bottom:14px}
+.desc{color:var(--mut);max-width:600px;margin-bottom:44px;font-weight:300}
+
+.blueprint-box{border:1.5px solid var(--sky);position:relative;padding:34px;background:rgba(19,44,71,.45)}
+.blueprint-box::before,.blueprint-box::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--sky)}
+.blueprint-box::before{top:-8px;left:-8px;border-right:0;border-bottom:0}
+.blueprint-box::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.bp-title{position:absolute;top:-13px;left:26px;background:var(--bg);padding:0 12px;font-size:12px;color:var(--sky);letter-spacing:2px}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.camp{border:1px solid var(--line);background:var(--bg2);transition:.2s}
+.camp:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.camp .ph{height:130px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:2px;color:#cfe3f5;background:repeating-linear-gradient(45deg,#1b3b60 0 12px,#173456 12px 24px)}
+.camp .body{padding:18px 20px 22px}
+.camp .no{font-size:10px;color:var(--amber);letter-spacing:2px}
+.camp h3{font-size:16.5px;margin:6px 0 6px}
+.camp p{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border:1px solid var(--amber);color:var(--amber);margin-left:6px;vertical-align:middle}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.grid4{grid-template-columns:1fr}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.split .ph{height:320px;border:1.5px solid var(--sky);display:flex;align-items:center;justify-content:center;color:var(--sky);font-size:12px;letter-spacing:2px;background:rgba(127,180,232,.06)}
+.list{list-style:none}
+.list li{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px;font-size:14.5px}
+.list li:last-child{border:0}
+.list .n{color:var(--cyan);font-weight:600}
+.list p{color:var(--mut);font-size:13px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:12.5px;background:rgba(8,22,38,.8)}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo mono">SMG<span>EDU-WELFARE BLUEPRINT</span></div>
+    <nav class="menu">
+      <a href="#">VISION</a><a href="#">PHILIPPINES</a><a href="#">BRIDGE SCHOOL</a><a href="#">DISTRICT</a><a href="#">CANADA</a>
+    </nav>
+    <span class="lang mono">KO / EN / JA / ZH</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag mono">MASTER PLAN — 100 YEARS</span>
+    <h1>100년 기업을 위한<br><em>글로벌 인프라</em>를<br>설계하다</h1>
+    <p>필리핀 세부·딸락에서 캐나다 나이아가라까지. 교육과 복지를 하나의 도면 위에 그리는 SMG 그룹의 마스터플랜.</p>
+    <a class="btn btn-c" href="#">도면 펼쳐보기</a><a class="btn btn-o" href="#">브릿지 국제학교</a>
+  </div>
+  <div class="coord mono">LAT 10.3157° N<br>LNG 123.8854° E<br>SCALE 1:100Y<br>REV. 2026-07</div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b class="mono">02</b><span>COUNTRIES</span></div>
+    <div class="stat"><b class="mono">06+</b><span>CAMPUSES</span></div>
+    <div class="stat"><b class="mono">23ha</b><span>DISTRICT</span></div>
+    <div class="stat"><b class="mono">K—S</b><span>ALL AGES</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num mono">SECTION 01 — PHILIPPINES CAMPUSES</div>
+    <h2>필리핀 캠퍼스 도면</h2>
+    <p class="desc">세부 3개 캠퍼스와 딸락 신규 거점. 각 캠퍼스는 목적별 특화 설계로 운영됩니다.</p>
+    <div class="grid4">
+      <div class="camp"><div class="ph">[ CAPITAL — PHOTO ]</div><div class="body"><div class="no mono">UNIT 01 · CEBU</div><h3>캐피탈 캠퍼스</h3><p>시험보장 특화 · 300~500룸</p></div></div>
+      <div class="camp"><div class="ph">[ ENCANTO — PHOTO ]</div><div class="body"><div class="no mono">UNIT 02 · CEBU</div><h3>엔칸토 캠퍼스</h3><p>주니어·가족 특화 · 240룸</p></div></div>
+      <div class="camp"><div class="ph">[ BAYDREAM — 조감도 ]</div><div class="body"><div class="no mono">UNIT 03 · CEBU</div><h3>베이드림 1·2 <span class="badge">구축 중</span></h3><p>오션뷰 신규 캠퍼스</p></div></div>
+      <div class="camp"><div class="ph">[ TARLAC — PHOTO ]</div><div class="body"><div class="no mono">UNIT 04 · TARLAC</div><h3>딸락 캠퍼스</h3><p>23ha 디스트릭트 중심</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="blueprint-box">
+      <span class="bp-title mono">BRIDGE INTERNATIONAL SCHOOL — K-12</span>
+      <div class="split">
+        <div class="ph mono">[ SCHOOL RENDER / 학생 활동 사진 ]</div>
+        <div>
+          <div class="sec-num mono">SECTION 02 — EDUCATION</div>
+          <h2 style="font-size:26px">브릿지 국제학교</h2>
+          <ul class="list">
+            <li><span class="n mono">01</span><div>K-12 정규 과정<p>Kinder ~ Grade 12 국제 커리큘럼</p></div></li>
+            <li><span class="n mono">02</span><div>주니어 · 가족 캠프<p>시즌별 단기 프로그램</p></div></li>
+            <li><span class="n mono">03</span><div>시니어 캠프 <span class="badge">FUTURE CORE</span><p>어학 + 웰니스 + 커뮤니티</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-num mono">SECTION 03 — 23ha EDU-WELFARE DISTRICT & CANADA</div>
+    <h2>에듀-웰페어 디스트릭트 + 북미 확장</h2>
+    <p class="desc">재활병원 · 간호학교 · 스포츠센터가 결합된 23헥타르 단지, 그리고 나이아가라 펠햄 힐스 골프장과 캐나다 학교 프로젝트.</p>
+    <div class="grid4" style="grid-template-columns:repeat(4,1fr)">
+      <div class="camp"><div class="ph">[ HOSPITAL 조감도 ]</div><div class="body"><h3 style="font-size:15px">재활·스포츠 병원 <span class="badge">공간 확보</span></h3></div></div>
+      <div class="camp"><div class="ph">[ NURSING 조감도 ]</div><div class="body"><h3 style="font-size:15px">간호학교 <span class="badge">공간 확보</span></h3></div></div>
+      <div class="camp"><div class="ph">[ PELHAM HILLS ⛳ ]</div><div class="body"><h3 style="font-size:15px">펠햄 힐스 18홀</h3><p>운영 중 · 나이아가라</p></div></div>
+      <div class="camp"><div class="ph">[ CANADA SCHOOL 🍁 ]</div><div class="body"><h3 style="font-size:15px">캐나다 학교 <span class="badge">내년 하반기</span></h3></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f mono">
+    <span>© 2026 SMG GROUP — GLOBAL EDU-WELFARE</span>
+    <span>DRAWING NO. SMG-WEB-B / REV.1</span>
+  </div>
+</footer>
+
+</body>
+</html>

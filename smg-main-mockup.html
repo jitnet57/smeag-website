@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMG Group — Global Edu-Welfare Group | 메인 시안 v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2b4e;        /* 메인 브랜드 네이비 */
+  --navy-deep:#081c34;
+  --gold:#c9a227;        /* 프리미엄 골드 포인트 */
+  --gold-soft:#f3e8c8;
+  --blue:#2e6fb7;        /* 필리핀 캠퍼스 축 */
+  --blue-bg:#eef4fb;
+  --orange:#e07b39;      /* 브릿지 국제학교 축 */
+  --orange-bg:#fdf1e7;
+  --green:#3d8b60;       /* 에듀-웰페어 축 */
+  --green-bg:#ecf5ef;
+  --teal:#2a8f96;        /* 캐나다 축 */
+  --teal-bg:#e9f4f5;
+  --ink:#1a2433;
+  --gray:#5b6b7f;
+  --line:#e4e9f0;
+  --bg:#ffffff;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== 이미지 자리표시 (실사진: 네이버 밴드 / 기존 SMEAG 자료) ===== */
+.ph{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;letter-spacing:.5px}
+.ph::after{content:attr(data-label);position:absolute;bottom:10px;left:12px;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:20px;font-size:11px}
+
+/* ===== 헤더 ===== */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:baseline;gap:8px}
+.logo b{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:1px}
+.logo span{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.menu{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:var(--gray)}
+.menu a:hover{color:var(--navy)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:12px}
+.lang button{border:0;background:none;padding:6px 11px;cursor:pointer;color:var(--gray);font-weight:500}
+.lang button.on{background:var(--navy);color:#fff}
+.cta{background:var(--navy);color:#fff;padding:10px 20px;border-radius:24px;font-size:13.5px;font-weight:700}
+.burger{display:none;font-size:22px;background:none;border:0;color:var(--navy)}
+
+/* ===== 히어로 ===== */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;color:#fff;
+  background:linear-gradient(115deg,rgba(8,28,52,.88) 0%,rgba(13,43,78,.72) 45%,rgba(13,43,78,.25) 100%),
+  repeating-linear-gradient(45deg,#1b4a7a 0 40px,#16406c 40px 80px)}
+.hero .wrap{padding-top:90px;padding-bottom:90px}
+.hero-badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:6px 16px;font-size:12.5px;letter-spacing:2px;margin-bottom:24px;color:var(--gold-soft)}
+.hero h1{font-size:52px;line-height:1.25;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:22px 0 34px;font-size:17px;max-width:520px;color:#dbe6f2;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--navy-deep);padding:14px 30px;border-radius:30px;font-weight:700;font-size:15px}
+.btn-line{border:1.5px solid rgba(255,255,255,.6);padding:14px 30px;border-radius:30px;font-weight:500;font-size:15px}
+.hero-note{position:absolute;right:24px;bottom:24px;font-size:11px;color:rgba(255,255,255,.55)}
+
+/* ===== 스탯바 ===== */
+.stats{background:var(--navy-deep);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:28px 24px}
+.stat b{display:block;font-size:34px;font-weight:900;color:var(--gold)}
+.stat span{font-size:13px;color:#9fb2c8}
+
+/* ===== 공통 섹션 ===== */
+section{padding:88px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:36px;font-weight:900;line-height:1.3;color:var(--navy)}
+.sec-desc{margin-top:14px;color:var(--gray);font-size:16px;max-width:620px}
+.sec-head{margin-bottom:48px}
+.center{text-align:center}
+.center .sec-desc{margin-left:auto;margin-right:auto}
+
+/* ===== 비전 ===== */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar{border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px;transition:.25s;background:#fff}
+.pillar:hover{box-shadow:0 16px 40px rgba(13,43,78,.10);transform:translateY(-4px)}
+.pillar .ico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px}
+.pillar h3{font-size:19px;margin-bottom:10px;color:var(--navy)}
+.pillar p{font-size:14.5px;color:var(--gray)}
+
+/* ===== 글로벌 네트워크 ===== */
+.network{background:linear-gradient(180deg,#f7fafd,#fff)}
+.net-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.net-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.net-card .ph{height:230px}
+.net-card .body{padding:28px 30px}
+.net-card h3{font-size:22px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.flag{font-size:24px}
+.net-card ul{list-style:none;margin-top:16px}
+.net-card li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--gray);display:flex;justify-content:space-between;gap:10px}
+.net-card li:last-child{border:0}
+.tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap;align-self:center}
+.tag.run{background:var(--green-bg);color:var(--green)}
+.tag.build{background:var(--orange-bg);color:var(--orange)}
+.tag.plan{background:#f0f1f5;color:#8b93a5}
+
+/* ===== 필리핀 캠퍼스 ===== */
+.ph-campus{background:var(--blue-bg)}
+.camp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.camp{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(13,43,78,.06);transition:.25s}
+.camp:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(13,43,78,.13)}
+.camp .ph{height:160px}
+.camp .body{padding:20px 22px 24px}
+.camp .num{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:2px}
+.camp h3{font-size:18px;margin:6px 0 8px;color:var(--navy)}
+.camp p{font-size:13.5px;color:var(--gray)}
+.camp .more{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--blue)}
+
+/* ===== 브릿지 국제학교 ===== */
+.bridge{background:linear-gradient(115deg,var(--navy-deep),var(--navy) 60%,#14406e);color:#fff}
+.bridge .kicker{color:var(--gold)}
+.bridge h2{color:#fff}
+.bridge .sec-desc{color:#b9c9dc}
+.bridge-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.bridge .ph{height:380px;border-radius:var(--radius)}
+.prog{list-style:none}
+.prog li{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.prog li:last-child{border:0}
+.prog .ico{width:46px;height:46px;flex:none;border-radius:12px;background:rgba(201,162,39,.15);display:flex;align-items:center;justify-content:center;font-size:22px}
+.prog h4{font-size:16.5px;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prog p{font-size:13.5px;color:#a9bcd2}
+.tag.future{background:var(--gold);color:var(--navy-deep)}
+
+/* ===== 에듀-웰페어 디스트릭트 ===== */
+.district{background:var(--green-bg)}
+.dist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dist{background:#fff;border-radius:var(--radius);padding:0;overflow:hidden;border:1px solid #dcebe1}
+.dist .ph{height:170px}
+.dist .body{padding:24px 26px 28px}
+.dist h3{font-size:18px;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dist p{margin-top:8px;font-size:14px;color:var(--gray)}
+.district .note{margin-top:34px;text-align:center;font-size:13.5px;color:var(--green);font-weight:500}
+
+/* ===== 캐나다 ===== */
+.canada{background:#fff}
+.ca-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ca-card{border-radius:var(--radius);overflow:hidden;position:relative;min-height:420px;display:flex;align-items:flex-end;color:#fff}
+.ca-card .ph{position:absolute;inset:0}
+.ca-card .body{position:relative;z-index:2;width:100%;padding:34px;background:linear-gradient(180deg,transparent,rgba(8,28,52,.88) 55%)}
+.ca-card h3{font-size:24px;margin-bottom:8px}
+.ca-card p{font-size:14.5px;color:#cfdcea;max-width:420px}
+
+/* ===== 미래 로드맵 스트립 ===== */
+.roadmap{background:var(--gold-soft);padding:60px 0}
+.road-flex{display:flex;gap:0;align-items:stretch;justify-content:space-between}
+.road{flex:1;text-align:center;position:relative;padding:0 14px}
+.road::after{content:"";position:absolute;top:26px;right:-2px;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px);z-index:0;transform:translateX(50%)}
+.road:last-child::after{display:none}
+.road .dot{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;position:relative;z-index:1}
+.road b{display:block;font-size:15px;color:var(--navy)}
+.road span{font-size:12.5px;color:#8a7a3f}
+
+/* ===== 푸터 ===== */
+footer{background:var(--navy-deep);color:#8fa3ba;padding:64px 0 34px;font-size:13.5px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+footer h5{color:#fff;font-size:14px;margin-bottom:14px;letter-spacing:1px}
+footer li{list-style:none;padding:4px 0}
+.f-logo b{font-size:20px;color:#fff;font-weight:900}
+.f-logo span{color:var(--gold);font-size:11px;letter-spacing:2px;display:block;margin-top:4px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#5f758c}
+
+/* ===== 모바일 ===== */
+@media(max-width:960px){
+  .menu{display:none}
+  .burger{display:block}
+  .hero h1{font-size:36px}
+  .hero{min-height:540px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:20px 0}
+  h2{font-size:27px}
+  section{padding:60px 0}
+  .pillars,.net-grid,.dist-grid,.ca-grid,.bridge-grid{grid-template-columns:1fr}
+  .camp-grid{grid-template-columns:repeat(2,1fr)}
+  .bridge .ph{height:240px}
+  .road-flex{flex-wrap:wrap;gap:26px}
+  .road{flex:1 1 40%}
+  .road::after{display:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .cta{display:none}
+}
+@media(max-width:520px){
+  .camp-grid{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .lang button{padding:5px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><b>SMG</b><span>Global Edu-Welfare Group</span></a>
+    <nav class="menu">
+      <a href="#vision">그룹 비전</a>
+      <a href="#network">글로벌 네트워크</a>
+      <a href="#campus">필리핀 캠퍼스</a>
+      <a href="#bridge">브릿지 국제학교</a>
+      <a href="#district">에듀-웰페어</a>
+      <a href="#canada">캐나다</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang">
+        <button class="on">KO</button><button>EN</button><button>JA</button><button>ZH</button>
+      </div>
+      <a class="cta" href="#">입학 상담</a>
+      <button class="burger">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="hero-badge">SINCE 2012 · PHILIPPINES ✕ CANADA</span>
+    <h1>교육에서 복지까지,<br><em>100년을 설계하는</em><br>글로벌 에듀-웰페어 그룹</h1>
+    <p>필리핀과 캐나다를 잇는 국제학교·캠퍼스·재활병원·골프장 네트워크.<br>SMG는 전 연령의 배움과 삶을 하나의 생태계로 연결합니다.</p>
+    <div class="hero-btns">
+      <a class="btn-gold" href="#network">그룹 둘러보기</a>
+      <a class="btn-line" href="#bridge">브릿지 국제학교 →</a>
+    </div>
+  </div>
+  <span class="hero-note">※ 배경: 풀스크린 영상/이미지 영역 (네이버 밴드 항공촬영 소스, 모바일은 정지 이미지로 대체)</span>
+</div>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>2</b><span>글로벌 거점 국가</span></div>
+    <div class="stat"><b>6+</b><span>운영·구축 캠퍼스</span></div>
+    <div class="stat"><b>23ha</b><span>에듀-웰페어 디스트릭트</span></div>
+    <div class="stat"><b>K–Senior</b><span>전 연령 커버리지</span></div>
+  </div>
+</div>
+
+<!-- ============ VISION ============ -->
+<section id="vision">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker" style="color:var(--gold)">Our Vision</div>
+      <h2>어학원을 넘어, 평생 교육-복지 생태계로</h2>
+      <p class="sec-desc">단기 어학 연수 중심의 SMEAG를 넘어 교육(K-12)과 복지(재활·간호)를 유기적으로 결합한 롱라이프(Long-life) 비즈니스로 진화합니다.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ico" style="background:var(--orange-bg)">🎓</div>
+        <h3>Education — 정규 교육</h3>
+        <p>브릿지 국제학교 K-12 정규 과정과 주니어·가족·시니어 캠프로 전 연령의 배움을 설계합니다.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico" style="background:var(--green-bg)">💚</div>
+        <h3>Welfare — 복지·헬스케어</h3>
+        <p>재활·스포츠 전문 병원과 간호학교가 결합된 23헥타르 에듀-웰페어 디스트릭트를 조성합니다.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico" style="background:var(--teal-bg)">🌐</div>
+        <h3>Global — 국제 네트워크</h3>
+        <p>필리핀 세부·딸락에서 캐나다 나이아가라까지, 교육과 레저를 잇는 글로벌 거점을 확장합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOBAL NETWORK ============ -->
+<section class="network" id="network">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker" style="color:var(--blue)">Global Network</div>
+      <h2>글로벌 포트폴리오의 양대 축, 동남아시아와 북미</h2>
+    </div>
+    <div class="net-grid">
+      <div class="net-card">
+        <div class="ph" data-label="이미지: 세부 캠퍼스 항공뷰 (밴드 자료)" style="background:linear-gradient(135deg,#2e6fb7,#75a9dd)">🇵🇭 PHILIPPINES</div>
+        <div class="body">
+          <h3><span class="flag">🇵🇭</span> 필리핀 — 대규모 마스터플랜 실행</h3>
+          <ul>
+            <li>캐피탈 캠퍼스 (세부) <span class="tag run">운영 중</span></li>
+            <li>엔칸토 캠퍼스 (세부) <span class="tag run">운영 중</span></li>
+            <li>베이드림 캠퍼스 1·2 <span class="tag build">구축 중</span></li>
+            <li>딸락 23ha 에듀-웰페어 디스트릭트 <span class="tag build">조성 중</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="net-card">
+        <div class="ph" data-label="이미지: 펠햄 힐스 골프장 전경 (pelhamhills.com 참고)" style="background:linear-gradient(135deg,#2a8f96,#7cc4c9)">🇨🇦 CANADA</div>
+        <div class="body">
+          <h3><span class="flag">🇨🇦</span> 캐나다 — 프리미엄 인프라·신규 확장</h3>
+          <ul>
+            <li>펠햄 힐스 18홀 골프장 (나이아가라 인근) <span class="tag run">운영 중</span></li>
+            <li>K-12 학교 인수 및 캠퍼스 확장 <span class="tag plan">내년 하반기</span></li>
+            <li>북미 교육 시장 진출 교두보 <span class="tag plan">추진 중</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHILIPPINES CAMPUSES ============ -->
+<section class="ph-campus" id="campus">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" style="color:var(--blue)">Philippines Campuses</div>
+      <h2>필리핀 캠퍼스</h2>
+      <p class="sec-desc">세부와 딸락, 4개 거점 캠퍼스가 목적별 특화 프로그램을 운영합니다.</p>
+    </div>
+    <div class="camp-grid">
+      <div class="camp">
+        <div class="ph" data-label="사진 영역" style="background:linear-gradient(135deg,#35649c,#6f9cc9)">CAPITAL</div>
+        <div class="body"><div class="num">CAMPUS 01 · CEBU</div><h3>캐피탈 캠퍼스</h3><p>시험보장·집중 어학 특화. 300~500룸 규모의 대표 캠퍼스.</p><a class="more" href="#">자세히 보기 →</a></div>
+      </div>
+      <div class="camp">
+        <div class="ph" data-label="사진 영역" style="background:linear-gradient(135deg,#3d78b5,#82aed6)">ENCANTO</div>
+        <div class="body"><div class="num">CAMPUS 02 · CEBU</div><h3>엔칸토 캠퍼스</h3><p>240룸 규모, 주니어·가족 친화 환경의 프리미엄 캠퍼스.</p><a class="more" href="#">자세히 보기 →</a></div>
+      </div>
+      <div class="camp">
+        <div class="ph" data-label="사진 준비 중 (구축 현장 스케치/조감도)" style="background:repeating-linear-gradient(45deg,#8fb3d8 0 14px,#a9c6e3 14px 28px)">BAYDREAM</div>
+        <div class="body"><div class="num">CAMPUS 03 · CEBU <span class="tag build">구축 중</span></div><h3>베이드림 캠퍼스 1·2</h3><p>오션뷰 신규 캠퍼스. 조감도·공정 사진 업데이트 예정.</p><a class="more" href="#">오픈 알림 신청 →</a></div>
+      </div>
+      <div class="camp">
+        <div class="ph" data-label="사진 영역" style="background:linear-gradient(135deg,#4a86ba,#90bade)">TARLAC</div>
+        <div class="body"><div class="num">CAMPUS 04 · TARLAC</div><h3>딸락 캠퍼스</h3><p>23헥타르 부지의 에듀-웰페어 디스트릭트 중심 캠퍼스.</p><a class="more" href="#">자세히 보기 →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIDGE INTERNATIONAL SCHOOL ============ -->
+<section class="bridge" id="bridge">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Bridge International School</div>
+      <h2>브릿지 국제학교</h2>
+      <p class="sec-desc">학원을 넘어 정식 국제학교로. K-12 정규 과정과 전 연령 캠프 프로그램을 운영합니다.</p>
+    </div>
+    <div class="bridge-grid">
+      <div class="ph" data-label="이미지: 교복 입은 학생·수업 장면 (밴드 자료) — '학교' 정체성 강조" style="background:linear-gradient(135deg,#1a4a7e,#39679b)">BRIDGE INT'L SCHOOL</div>
+      <ul class="prog">
+        <li><div class="ico">📚</div><div><h4>K-12 정규 과정</h4><p>Kinder부터 Grade 12까지, 국제 커리큘럼 기반 정규 학교 과정.</p></div></li>
+        <li><div class="ico">🏕️</div><div><h4>주니어 캠프 / 가족 캠프</h4><p>방학 시즌 주니어 단기 캠프와 부모 동반 가족 캠프 프로그램.</p></div></li>
+        <li><div class="ico">🌿</div><div><h4>시니어 캠프 <span class="tag future">FUTURE CORE</span></h4><p>은퇴 이후의 배움과 힐링. 어학+웰니스+커뮤니티가 결합된 미래 핵심 사업.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDU-WELFARE DISTRICT ============ -->
+<section class="district" id="district">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker" style="color:var(--green)">Edu-Welfare District</div>
+      <h2>23헥타르 에듀-웰페어 디스트릭트</h2>
+      <p class="sec-desc">교육시설과 재활병원, 간호학교, 스포츠센터가 결합된 대규모 교육-복지 지구를 조성합니다.</p>
+    </div>
+    <div class="dist-grid">
+      <div class="dist">
+        <div class="ph" data-label="조감도/마스터플랜 이미지 예정" style="background:linear-gradient(135deg,#3d8b60,#7cbb98)">HOSPITAL</div>
+        <div class="body"><h3>재활·스포츠 전문 병원 <span class="tag plan">공간 확보</span></h3><p>재활 치료와 스포츠 메디컬이 결합된 전문 병원.</p></div>
+      </div>
+      <div class="dist">
+        <div class="ph" data-label="조감도/마스터플랜 이미지 예정" style="background:linear-gradient(135deg,#4a9a6e,#8bc6a5)">NURSING</div>
+        <div class="body"><h3>간호학교 <span class="tag plan">공간 확보</span></h3><p>헬스케어 전문 인력을 양성하는 간호 교육 기관.</p></div>
+      </div>
+      <div class="dist">
+        <div class="ph" data-label="조감도/마스터플랜 이미지 예정" style="background:linear-gradient(135deg,#57a87b,#9ad0b3)">SPORTS</div>
+        <div class="body"><h3>스포츠 센터 <span class="tag plan">계획</span></h3><p>학생과 지역사회가 함께 쓰는 종합 스포츠 시설.</p></div>
+      </div>
+    </div>
+    <p class="note">※ 조성 단계별로 조감도 → 공정 사진 → 실사진으로 콘텐츠가 교체되는 &lsquo;성장형 섹션&rsquo;입니다.</p>
+  </div>
+</section>
+
+<!-- ============ CANADA ============ -->
+<section class="canada" id="canada">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" style="color:var(--teal)">Canada</div>
+      <h2>캐나다 사업부</h2>
+    </div>
+    <div class="ca-grid">
+      <div class="ca-card">
+        <div class="ph" data-label="이미지: 골프장 페어웨이 전경 (pelhamhills.com 톤 참고)" style="background:linear-gradient(135deg,#2a8f96,#1a5c61)"></div>
+        <div class="body">
+          <h3>펠햄 힐스 골프장 ⛳</h3>
+          <p>나이아가라 폭포 인근 18홀 정규 코스. 교육과 레저를 결합한 프리미엄 비즈니스 모델.</p>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ph" data-label="이미지: 캠퍼스 후보지/스케치 (내년 하반기 공개)" style="background:repeating-linear-gradient(45deg,#33707a 0 16px,#3f7f89 16px 32px)"></div>
+        <div class="body">
+          <h3>캐나다 학교 프로젝트 🍁 <span class="tag plan" style="vertical-align:middle">Coming Soon</span></h3>
+          <p>내년 하반기 K-12 학교 인수 및 캠퍼스 확장. 북미 교육 시장 진출의 교두보.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<div class="roadmap">
+  <div class="wrap">
+    <div class="road-flex">
+      <div class="road"><div class="dot">🏫</div><b>SMEAG 어학원</b><span>2012 — 세부 3개 캠퍼스</span></div>
+      <div class="road"><div class="dot">🌉</div><b>브릿지 국제학교</b><span>K-12 정규 과정 전환</span></div>
+      <div class="road"><div class="dot">🏥</div><b>에듀-웰페어 단지</b><span>병원·간호학교·스포츠</span></div>
+      <div class="road"><div class="dot">🍁</div><b>북미 확장</b><span>골프장 + 캐나다 학교</span></div>
+      <div class="road"><div class="dot">♾️</div><b>100년 기업</b><span>평생 교육-복지 생태계</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-logo">
+        <b>SMG GROUP</b>
+        <span>GLOBAL EDU-WELFARE GROUP</span>
+        <p style="margin-top:16px;max-width:300px">필리핀과 캐나다를 잇는 교육·복지 통합 그룹. SM = SMEAG Academy &amp; Medical — Edu-Welfare.</p>
+      </div>
+      <div><h5>Education</h5><ul><li>브릿지 국제학교</li><li>필리핀 캠퍼스</li><li>캠프 프로그램</li><li>캐나다 학교 (예정)</li></ul></div>
+      <div><h5>Welfare &amp; Leisure</h5><ul><li>재활·스포츠 병원</li><li>간호학교</li><li>펠햄 힐스 골프장</li></ul></div>
+      <div><h5>Contact</h5><ul><li>입학 상담</li><li>파트너십 문의</li><li>오시는 길</li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 SMG Group. All rights reserved.</span>
+      <span>KO · EN · JA · ZH</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

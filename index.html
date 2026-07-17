@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta name="theme-color" content="#f7f9fd"/>
+<title>GEWEL | Global Education &amp; Welfare Group</title>
+<meta name="description" content="GEWEL is a global education and welfare group operating language academies and an international school in the Philippines, and a golf resort and school project in Canada."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="assets/app.css" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface" data-nav="home">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant" id="site-nav">
+<div class="flex justify-between items-center h-16 md:h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<a class="flex flex-col leading-none" href="index.html">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">GEWEL</span>
+<span class="font-label-caps text-[10px] text-secondary uppercase tracking-[0.14em] mt-0.5">Global Edu-Welfare Group</span>
+</a>
+<div class="hidden lg:flex items-center gap-stack-lg">
+<a class="nav-link font-body-md text-body-md text-secondary hover:text-primary transition-colors" data-nav-id="vision" href="vision.html">Vision</a>
+
+<!-- Portfolio dropdown = the 4 axes of the blueprint's web architecture (slide 5) -->
+<div class="relative group" id="portfolio-menu">
+<button class="nav-link font-body-md text-body-md text-secondary hover:text-primary transition-colors flex items-center gap-1" data-nav-id="portfolio" aria-haspopup="true" aria-expanded="false" id="portfolio-btn">
+Portfolio
+<span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
+</button>
+<div class="absolute left-0 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200" id="portfolio-panel">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm w-[320px] p-2">
+<a class="flex items-start gap-3 p-3 rounded hover:bg-surface-container transition-colors" href="ph/index.html">
+<span class="material-symbols-outlined text-primary-container mt-0.5">apartment</span>
+<span>
+<span class="block font-body-md text-body-md text-on-surface">Philippines Academies</span>
+<span class="block font-caption text-caption text-secondary">Capital · Encanto · Baydream 1·2 · Pool Villa</span>
+</span>
+</a>
+<a class="flex items-start gap-3 p-3 rounded hover:bg-surface-container transition-colors" href="bridge/index.html">
+<span class="material-symbols-outlined text-primary-container mt-0.5">school</span>
+<span>
+<span class="block font-body-md text-body-md text-on-surface">Bridge International School</span>
+<span class="block font-caption text-caption text-secondary">Tarlac K–11 · Camps · 23ha District</span>
+</span>
+</a>
+<a class="flex items-start gap-3 p-3 rounded hover:bg-surface-container transition-colors" href="golf/index.html">
+<span class="material-symbols-outlined text-primary-container mt-0.5">golf_course</span>
+<span>
+<span class="block font-body-md text-body-md text-on-surface">Pelham's Golf</span>
+<span class="block font-caption text-caption text-secondary">Niagara, Canada · 18 holes · Operating</span>
+</span>
+</a>
+<a class="flex items-start gap-3 p-3 rounded hover:bg-surface-container transition-colors" href="canada-school/index.html">
+<span class="material-symbols-outlined text-primary-container mt-0.5">location_city</span>
+<span>
+<span class="block font-body-md text-body-md text-on-surface">Canada School</span>
+<span class="block font-caption text-caption text-secondary">K–12 acquisition · Opening H2 next year</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+
+<a class="nav-link font-body-md text-body-md text-secondary hover:text-primary transition-colors" data-nav-id="network" href="network.html">Global Network</a>
+<a class="nav-link font-body-md text-body-md text-secondary hover:text-primary transition-colors" data-nav-id="roadmap" href="roadmap.html">Roadmap</a>
+</div>
+<div class="flex items-center gap-2 md:gap-stack-md">
+<div class="hidden sm:flex items-center border border-outline-variant rounded-full overflow-hidden text-[11px] font-semibold" title="KO / JA / ZH are not built yet — see PLAN §7">
+<button class="px-2.5 py-1.5 bg-primary text-on-primary" type="button">EN</button>
+<button class="px-2.5 py-1.5 text-secondary hover:text-primary" type="button">KO</button>
+<button class="px-2.5 py-1.5 text-secondary hover:text-primary" type="button">JA</button>
+<button class="px-2.5 py-1.5 text-secondary hover:text-primary" type="button">ZH</button>
+</div>
+<a class="hidden lg:inline-flex bg-primary-container text-on-primary-container px-6 py-2.5 font-label-caps text-label-caps uppercase tracking-wider rounded active:opacity-80 transition-all" href="bridge/admissions.html">Admissions</a>
+<button aria-label="Menu" class="lg:hidden flex items-center justify-center w-11 h-11 -mr-2 text-on-surface" id="menu-btn">
+<span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile menu panel -->
+<div class="hidden lg:hidden bg-surface border-t border-outline-variant px-margin-mobile pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto" id="mobile-menu">
+<div class="flex flex-col">
+<a class="py-3.5 border-b border-outline-variant/50 font-body-md text-body-md text-on-surface" href="vision.html">Vision</a>
+<span class="pt-4 pb-2 font-label-caps text-label-caps text-secondary uppercase tracking-wider">Portfolio</span>
+<a class="py-3.5 border-b border-outline-variant/50 font-body-md text-body-md text-on-surface pl-3" href="ph/index.html">Philippines Academies</a>
+<a class="py-3.5 border-b border-outline-variant/50 font-body-md text-body-md text-on-surface pl-3" href="bridge/index.html">Bridge International School</a>
+<a class="py-3.5 border-b border-outline-variant/50 font-body-md text-body-md text-on-surface pl-3" href="golf/index.html">Pelham's Golf</a>
+<a class="py-3.5 border-b border-outline-variant/50 font-body-md text-body-md text-on-surface pl-3" href="canada-school/index.html">Canada School</a>
+<a class="py-3.5 border-b border-outline-variant/50 font-body-md text-body-md text-on-surface mt-2" href="network.html">Global Network</a>
+<a class="py-3.5 font-body-md text-body-md text-on-surface" href="roadmap.html">Roadmap</a>
+</div>
+<div class="flex items-center gap-2 mt-4 sm:hidden">
+<button class="flex-1 py-2 text-[11px] font-semibold bg-primary text-on-primary rounded" type="button">EN</button>
+<button class="flex-1 py-2 text-[11px] font-semibold border border-outline-variant text-secondary rounded" type="button">KO</button>
+<button class="flex-1 py-2 text-[11px] font-semibold border border-outline-variant text-secondary rounded" type="button">JA</button>
+<button class="flex-1 py-2 text-[11px] font-semibold border border-outline-variant text-secondary rounded" type="button">ZH</button>
+</div>
+<a class="block text-center w-full mt-3 bg-primary-container text-on-primary-container px-6 py-3.5 font-label-caps text-label-caps uppercase tracking-wider rounded" href="bridge/admissions.html">Admissions</a>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="relative min-h-[560px] h-[78vh] md:h-[840px] flex items-center overflow-hidden" id="top">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A bright, sun-drenched architectural photograph of a modern white global campus building with expansive glass windows." style="background-image: url('http://www.smeag.com/campus/images/SME_6840.jpg')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/60 to-transparent"></div>
+</div>
+<div class="relative z-10 container-max w-full pt-16 md:pt-0">
+<div class="max-w-2xl">
+<span class="eyebrow">Since 2012</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-stack-lg">
+GEWEL — Global Education &amp; Welfare <br/>
+<span class="text-primary-container">Designing the Next 100 Years</span>
+</h1>
+<p class="font-body-lg text-body-md md:text-body-lg text-secondary mb-8 md:mb-10 leading-relaxed">
+Pioneering a harmonious ecosystem of world-class education and comprehensive social welfare across the Philippines and Canada.
+</p>
+<div class="flex flex-wrap gap-stack-md">
+<a class="btn-primary" href="vision.html">Explore Vision</a>
+<a class="btn-ghost" href="network.html">View Network</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Stats Bar -->
+<div class="bg-surface-container-low border-y border-outline-variant">
+<div class="container-max py-8 md:py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-gutter text-center">
+<div class="md:border-r md:border-outline-variant">
+<div class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-1">2</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase tracking-tighter">Countries</div>
+</div>
+<div class="md:border-r md:border-outline-variant">
+<div class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-1">4</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase tracking-tighter">Portfolio Axes</div>
+</div>
+<div class="md:border-r md:border-outline-variant">
+<div class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-1">23ha</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase tracking-tighter">Edu-Welfare District</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-1">K–Senior</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase tracking-tighter">All-Generation Coverage</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== The 4 axes — the structural centrepiece (blueprint slide 5) ===== -->
+<section class="section bg-surface" id="portfolio">
+<div class="container-max">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16">
+<div>
+<span class="eyebrow">The Portfolio</span>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mb-stack-sm">Four Axes, One Group</h2>
+<p class="font-body-md text-body-md text-secondary max-w-xl leading-relaxed">
+GEWEL operates along four distinct axes across two countries. Each carries its own mandate, its own audience, and its own stage of maturity.
+</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+<!-- Axis 1 — Philippines Academies -->
+<a class="card card-hover group flex flex-col" href="ph/index.html">
+<div class="photo-slot h-52 md:h-64" data-alt="Aerial view of the Capital campus in Cebu, Philippines, with students crossing the courtyard.">
+<span class="material-symbols-outlined text-4xl opacity-40">apartment</span>
+<span class="photo-slot-label">Photo required — Cebu campus exterior</span>
+</div>
+<div class="p-stack-lg flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-stack-md">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider">Axis 01 — Philippines</span>
+<span class="badge badge-operating">Operating</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Philippines Academies</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md flex-1">
+The operating core of the group. Five properties across Cebu delivering language and immersion programmes — the cash engine funding everything else.
+</p>
+<div class="flex flex-wrap gap-2 mb-stack-md">
+<span class="badge badge-soon">Capital</span>
+<span class="badge badge-soon">Encanto</span>
+<span class="badge badge-soon">Baydream 1</span>
+<span class="badge badge-soon">Baydream 2</span>
+<span class="badge badge-soon">Pool Villa</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-2 group-hover:gap-4 transition-all">
+Explore the ecosystem
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</span>
+</div>
+</a>
+
+<!-- Axis 2 — Bridge International School -->
+<a class="card card-hover group flex flex-col" href="bridge/index.html">
+<div class="photo-slot h-52 md:h-64" data-alt="Rendering of Bridge International School at the Tarlac Edu-Welfare District.">
+<span class="material-symbols-outlined text-4xl opacity-40">school</span>
+<span class="photo-slot-label">Render required — Tarlac school building</span>
+</div>
+<div class="p-stack-lg flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-stack-md">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider">Axis 02 — Philippines</span>
+<span class="badge badge-reserved">Land Secured</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Bridge International School</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md flex-1">
+The group's next chapter. A K–11 international school anchoring a 23-hectare Edu-Welfare District in Tarlac — where education and welfare finally share one campus.
+</p>
+<div class="flex flex-wrap gap-2 mb-stack-md">
+<span class="badge badge-soon">K–11</span>
+<span class="badge badge-soon">Camps</span>
+<span class="badge badge-soon">Rehab Hospital</span>
+<span class="badge badge-soon">Nursing School</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-2 group-hover:gap-4 transition-all">
+See the masterplan
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</span>
+</div>
+</a>
+
+<!-- Axis 3 — Pelham's Golf -->
+<a class="card card-hover group flex flex-col" href="golf/index.html">
+<div class="photo-slot h-52 md:h-64" data-alt="Pelham's Golf course near Niagara, Canada, at golden hour.">
+<span class="material-symbols-outlined text-4xl opacity-40">golf_course</span>
+<span class="photo-slot-label">Photo required — Niagara golf course</span>
+</div>
+<div class="p-stack-lg flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-stack-md">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider">Axis 03 — Canada</span>
+<span class="badge badge-operating">Operating</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Pelham's Golf</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md flex-1">
+An 18-hole course near Niagara — the group's operating foothold in North America, and the leisure half of the senior programme.
+</p>
+<div class="flex flex-wrap gap-2 mb-stack-md">
+<span class="badge badge-soon">18 Holes</span>
+<span class="badge badge-soon">Niagara</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-2 group-hover:gap-4 transition-all">
+Visit the course
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</span>
+</div>
+</a>
+
+<!-- Axis 4 — Canada School -->
+<a class="card card-hover group flex flex-col" href="canada-school/index.html">
+<div class="photo-slot h-52 md:h-64" data-alt="Placeholder for the Canada school project.">
+<span class="material-symbols-outlined text-4xl opacity-40">location_city</span>
+<span class="photo-slot-label">Asset pending — acquisition not yet closed</span>
+</div>
+<div class="p-stack-lg flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-stack-md">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider">Axis 04 — Canada</span>
+<span class="badge badge-soon">Opening H2 Next Year</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Canada School</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md flex-1">
+A K–12 school acquisition and campus expansion planned for the second half of next year — the bridgehead into the North American education market.
+</p>
+<div class="flex flex-wrap gap-2 mb-stack-md">
+<span class="badge badge-soon">K–12</span>
+<span class="badge badge-soon">Acquisition</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-2 group-hover:gap-4 transition-all">
+Register interest
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</span>
+</div>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- ===== All-generation entry — the axis orthogonal to the portfolio =====
+     Visitors do not search for "the Philippines academy ecosystem". They search for
+     somewhere to send their child, or somewhere to spend their retirement. -->
+<section class="section bg-primary/5" id="generations">
+<div class="container-max">
+<div class="text-center mb-10 md:mb-16">
+<span class="eyebrow">Find Your Path</span>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mb-stack-sm">Every Generation, One Group</h2>
+<p class="font-body-md text-body-md text-secondary max-w-xl mx-auto leading-relaxed">
+GEWEL was built to follow a family across a lifetime — not to serve a single age bracket for a single season.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="card p-stack-lg">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-stack-md">child_care</span>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Junior</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md">
+Full K–11 international curriculum, or a short immersion term in Cebu.
+</p>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="bridge/k12.html"><span class="material-symbols-outlined text-sm">arrow_right</span>K–11 Curriculum</a></li>
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="ph/programs.html"><span class="material-symbols-outlined text-sm">arrow_right</span>Academy Programmes</a></li>
+</ul>
+</div>
+<div class="card p-stack-lg">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-stack-md">family_restroom</span>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Family</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md">
+Parents and children study together, then stay together — camp by day, villa by night.
+</p>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="bridge/camps.html"><span class="material-symbols-outlined text-sm">arrow_right</span>Junior &amp; Family Camps</a></li>
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="ph/poolvilla.html"><span class="material-symbols-outlined text-sm">arrow_right</span>Pool Villa</a></li>
+</ul>
+</div>
+<div class="card p-stack-lg ring-8 ring-primary/10 border-primary-container">
+<div class="flex items-center justify-between mb-stack-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">elderly</span>
+<span class="badge badge-operating">Future Core</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-stack-sm">Senior</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-md">
+The group's designated growth engine — learning, rehabilitation and leisure on one campus, across two countries.
+</p>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="bridge/senior.html"><span class="material-symbols-outlined text-sm">arrow_right</span>Senior Camp</a></li>
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="bridge/district.html"><span class="material-symbols-outlined text-sm">arrow_right</span>Rehab &amp; Wellness</a></li>
+<li><a class="font-caption text-caption text-primary hover:underline flex items-center gap-1.5" href="golf/index.html"><span class="material-symbols-outlined text-sm">arrow_right</span>Pelham's Golf</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== Vision teaser (blueprint slide 2) ===== -->
+<section class="section bg-surface" id="vision-teaser">
+<div class="container-max">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+<div>
+<span class="eyebrow">The Evolution</span>
+<h2 class="fluid-display font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-stack-lg">
+Beyond a language academy
+</h2>
+<p class="font-body-lg text-body-md md:text-body-lg text-secondary leading-relaxed mb-stack-lg">
+GEWEL began in 2012 as a language academy: short courses, a single-function campus, one narrow age bracket. That model has a ceiling — and we have reached it.
+</p>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-stack-lg">
+What replaces it is a lifelong education-welfare ecosystem: education and welfare under one roof, serving every generation, built to last a century rather than a semester.
+</p>
+<a class="btn-primary" href="vision.html">Read the Vision</a>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="card p-stack-lg bg-surface-container-low">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider block mb-stack-md">Today</span>
+<ul class="space-y-4">
+<li class="font-body-md text-body-md text-secondary flex gap-2"><span class="material-symbols-outlined text-base opacity-50 mt-1">timer</span>Short-term language study</li>
+<li class="font-body-md text-body-md text-secondary flex gap-2"><span class="material-symbols-outlined text-base opacity-50 mt-1">apartment</span>Single-function campus</li>
+<li class="font-body-md text-body-md text-secondary flex gap-2"><span class="material-symbols-outlined text-base opacity-50 mt-1">group</span>Teens and twenties only</li>
+</ul>
+</div>
+<div class="card p-stack-lg border-primary-container">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider block mb-stack-md">Tomorrow</span>
+<ul class="space-y-4">
+<li class="font-body-md text-body-md text-on-surface flex gap-2"><span class="material-symbols-outlined text-base text-primary-container mt-1">all_inclusive</span>A 100-year, long-life business</li>
+<li class="font-body-md text-body-md text-on-surface flex gap-2"><span class="material-symbols-outlined text-base text-primary-container mt-1">favorite</span>Education and welfare, fused</li>
+<li class="font-body-md text-body-md text-on-surface flex gap-2"><span class="material-symbols-outlined text-base text-primary-container mt-1">diversity_3</span>Junior, family and senior</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== Roadmap teaser ===== -->
+<section class="section bg-surface-container-highest/30" id="roadmap-teaser">
+<div class="container-max">
+<div class="text-center mb-10 md:mb-16">
+<span class="eyebrow">The Long View</span>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mb-stack-sm">A 100-Year Roadmap</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-10">
+<div class="border-t-2 border-primary-container pt-4">
+<div class="font-label-caps text-label-caps text-primary uppercase tracking-wider mb-2">2012 – 2019</div>
+<div class="font-body-md text-body-md text-on-surface">Foundations</div>
+</div>
+<div class="border-t-2 border-primary-container pt-4">
+<div class="font-label-caps text-label-caps text-primary uppercase tracking-wider mb-2">2020 – 2025</div>
+<div class="font-body-md text-body-md text-on-surface">Global Expansion</div>
+</div>
+<div class="border-t-2 border-outline-variant pt-4">
+<div class="font-label-caps text-label-caps text-secondary uppercase tracking-wider mb-2">2026 – 2035</div>
+<div class="font-body-md text-body-md text-on-surface">Edu-Welfare District</div>
+</div>
+<div class="border-t-2 border-outline-variant pt-4">
+<div class="font-label-caps text-label-caps text-secondary uppercase tracking-wider mb-2">Future</div>
+<div class="font-body-md text-body-md text-on-surface">The Next 100 Years</div>
+</div>
+</div>
+<div class="text-center">
+<a class="btn-ghost" href="roadmap.html">See the Full Roadmap</a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-inverse-surface text-inverse-on-surface">
+<div class="container-max py-14 md:py-section-gap">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-gutter">
+<div class="col-span-2 md:col-span-1">
+<div class="font-title-sm text-title-sm font-bold mb-stack-sm">GEWEL</div>
+<p class="font-caption text-caption opacity-60 leading-relaxed">Global Education &amp; Welfare Group.<br/>Designing the next 100 years.</p>
+<p class="font-caption text-[11px] opacity-40 mt-4 leading-relaxed">SMEAG Academy &amp; Medical<br/>Edu-Welfare</p>
+</div>
+<div>
+<div class="font-label-caps text-label-caps uppercase tracking-wider opacity-60 mb-4">Portfolio</div>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/index.html">Philippines Academies</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="bridge/index.html">Bridge International School</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="golf/index.html">Pelham's Golf</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="canada-school/index.html">Canada School</a></li>
+</ul>
+</div>
+<div>
+<div class="font-label-caps text-label-caps uppercase tracking-wider opacity-60 mb-4">Philippines</div>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/capital.html">Capital Campus</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/encanto.html">Encanto Campus</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/baydream-1.html">Baydream 1</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/baydream-2.html">Baydream 2</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/poolvilla.html">Pool Villa</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="ph/programs.html">Programs</a></li>
+</ul>
+</div>
+<div>
+<div class="font-label-caps text-label-caps uppercase tracking-wider opacity-60 mb-4">Bridge School</div>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="bridge/k12.html">K–11 Curriculum</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="bridge/camps.html">Junior &amp; Family Camps</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="bridge/senior.html">Senior Camp</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="bridge/district.html">23ha Edu-Welfare District</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="bridge/admissions.html">Admissions</a></li>
+</ul>
+</div>
+<div>
+<div class="font-label-caps text-label-caps uppercase tracking-wider opacity-60 mb-4">Group</div>
+<ul class="space-y-2">
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="vision.html">Vision</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="network.html">Global Network</a></li>
+<li><a class="font-caption text-caption opacity-80 hover:opacity-100 hover:text-primary-container transition-all" href="roadmap.html">Roadmap</a></li>
+</ul>
+<div class="font-label-caps text-label-caps uppercase tracking-wider opacity-60 mb-4 mt-8">Offices</div>
+<ul class="space-y-2">
+<li><span class="font-caption text-caption opacity-60">Cebu · Tarlac, Philippines</span></li>
+<li><span class="font-caption text-caption opacity-60">Niagara, Canada</span></li>
+<li><span class="font-caption text-caption opacity-60">Seoul, South Korea</span></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-inverse-on-surface/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<p class="font-caption text-[11px] opacity-40">© 2026 GEWEL — Global Education &amp; Welfare Group. All rights reserved.</p>
+<p class="font-caption text-[11px] opacity-40">Prototype build — content and imagery are placeholders pending asset delivery.</p>
+</div>
+</div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

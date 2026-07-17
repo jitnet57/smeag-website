@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f2440">
+<title>GEWEL | Global Education &amp; Welfare Group — Navy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2440; --navy-2:#16305a; --navy-deep:#0a1a30;
+  --gold:#c9a227; --gold-l:#e6c86a;
+  --ink:#1c2533; --mut:#5c6b80; --line:#e5e9f0; --bg:#ffffff; --bg-soft:#f5f7fa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-align:center}
+h2.sec{font-size:clamp(24px,2.8vw,34px);font-weight:800;text-align:center;margin-top:8px;color:var(--ink)}
+.sec-sub{text-align:center;color:var(--mut);max-width:640px;margin:12px auto 0;font-size:15px}
+section{padding:72px 0}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.badge.gold{background:var(--gold);color:#fff}
+.badge.line{border:1px solid var(--gold);color:var(--gold)}
+.badge.dark{background:rgba(10,26,48,.75);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.lg b{font-size:21px;font-weight:900;color:var(--navy);letter-spacing:.5px}
+.lg span{display:block;font-size:9.5px;color:var(--mut);letter-spacing:.14em;font-weight:600;line-height:1.2}
+nav.gn{display:flex;gap:26px;font-size:13.5px;font-weight:600;color:#3d4a5e}
+nav.gn a:hover{color:var(--gold)}
+.hd-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lang a{padding:5px 10px;font-size:11px;font-weight:700;color:var(--mut)}
+.lang a.on{background:var(--navy);color:#fff}
+.adm{background:var(--gold);color:#fff;font-size:12.5px;font-weight:700;padding:10px 22px;border-radius:22px;letter-spacing:.04em}
+.adm:hover{filter:brightness(.95)}
+.burger{display:none;background:none;border:0;font-size:24px;color:var(--navy);width:44px;height:44px;cursor:pointer}
+.mmenu{display:none;background:#fff;border-top:1px solid var(--line)}
+.mmenu a{display:block;padding:14px 22px;border-bottom:1px solid #f1f3f7;font-weight:600;font-size:14px}
+.mmenu.open{display:block}
+
+/* hero */
+.hero{position:relative;min-height:560px;height:76vh;max-height:780px;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,0),rgba(10,26,48,.38) 85%)}
+.hero-in{position:relative;z-index:2;color:#fff;padding-bottom:84px;width:100%}
+.hero-in h1{font-size:clamp(28px,4.2vw,46px);font-weight:800;line-height:1.28;max-width:820px;text-shadow:0 2px 18px rgba(10,26,48,.75)}
+.hero-in h1 em{font-style:normal;color:var(--gold-l)}
+.hero-btns{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.b-gold{background:var(--gold);color:#fff;font-weight:700;font-size:14px;padding:13px 28px;border-radius:24px}
+.b-line{border:1.5px solid rgba(255,255,255,.7);color:#fff;font-weight:600;font-size:14px;padding:13px 26px;border-radius:24px}
+
+/* stats */
+.stats{background:var(--navy);color:#fff}
+.stats .in{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:30px 0}
+.stat b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:900;color:var(--gold-l)}
+.stat span{font-size:10.5px;letter-spacing:.14em;color:#9db0ca;font-weight:700;text-transform:uppercase}
+
+/* pillars */
+.pillars{background:var(--bg-soft)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 28px}
+.pcard .ic{width:52px;height:52px;border-radius:12px;background:#f3ede0;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.pcard h3{font-size:17.5px;font-weight:800;margin-bottom:8px}
+.pcard p{font-size:13.5px;color:var(--mut)}
+.pcard ul{list-style:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pcard li{font-size:12.5px;color:#4b5a70;padding:4px 0 4px 16px;position:relative;font-weight:600}
+.pcard li::before{content:"›";position:absolute;left:2px;color:var(--gold)}
+
+/* hubs */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.hub{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.hub .ph{position:relative;height:260px}
+.hub .ph img{width:100%;height:100%;object-fit:cover}
+.hub .ph .badge{position:absolute;top:14px;right:14px}
+.hub .bd{padding:26px 28px}
+.hub h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.hub table{width:100%;border-collapse:collapse}
+.hub td{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;color:#39485e}
+.hub td:last-child{text-align:right;font-size:11px;font-weight:700;letter-spacing:.04em}
+.st-run{color:#2e7d4f}.st-build{color:var(--gold)}.st-soon{color:#8593a6}
+
+/* campuses */
+.camp4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.cc{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.cc .ph{position:relative;height:210px}
+.cc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cc:hover .ph img{transform:scale(1.05)}
+.cc .ph .badge{position:absolute;bottom:10px;left:10px}
+.cc .bd{padding:14px 16px}
+.cc b{font-size:14.5px;font-weight:800}
+.cc span{display:block;font-size:11.5px;color:var(--mut)}
+
+/* bridge navy */
+.bridge{background:var(--navy);color:#fff}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.bmedia{position:relative}
+.bmedia img{border-radius:14px;height:400px;width:100%;object-fit:cover}
+.bmedia .tagbox{position:absolute;right:-14px;bottom:26px;background:var(--gold);color:#fff;font-weight:800;font-size:15px;line-height:1.35;padding:18px 22px;border-radius:10px;max-width:200px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.bridge h2{font-size:clamp(26px,3vw,38px);font-weight:800;margin-bottom:28px}
+.blist{list-style:none}
+.blist li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.blist li:last-child{border:0}
+.bnum{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-l);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.blist h4{font-size:16px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.blist p{font-size:13px;color:#aebbd2;margin-top:4px}
+
+/* district */
+.dist3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.dc{border:1px solid var(--line);border-radius:14px;padding:34px 26px;text-align:center;background:#fff}
+.dc .badge{margin-bottom:18px}
+.dc .ic{font-size:34px;margin-bottom:12px}
+.dc h4{font-size:16.5px;font-weight:800;margin-bottom:8px}
+.dc p{font-size:13px;color:var(--mut)}
+
+/* frontier */
+.frontier{background:var(--bg-soft)}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.fc{position:relative;border-radius:16px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,26,48,.85))}
+.fc .bd{position:relative;z-index:2;padding:28px}
+.fc h3{font-size:clamp(22px,2.4vw,32px);font-weight:900;color:var(--gold-l)}
+.fc.alt h3{color:#fff}
+.fc p{font-size:13.5px;color:#d6dfeb;max-width:400px;margin-top:6px}
+.fc .badge{margin-bottom:12px}
+
+/* footer */
+footer{background:var(--navy-deep);color:#93a5bd;font-size:13px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:56px 0 40px}
+.fg h5{color:#fff;font-size:13px;letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase}
+.fg li{list-style:none;padding:4px 0}
+.fg a:hover{color:var(--gold-l)}
+.fb{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#5f7189}
+
+/* toggle + reveal */
+.ui-toggle{position:fixed;left:16px;bottom:16px;z-index:300;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:700;font-size:13px;padding:10px 18px 10px 12px;border-radius:28px;box-shadow:0 6px 18px rgba(10,26,48,.25)}
+.ui-toggle .sun{width:26px;height:26px;border-radius:50%;background:#ffd75e;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ui-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* responsive */
+@media(max-width:1080px){nav.gn{display:none}.burger{display:block}.adm{display:none}}
+@media(max-width:920px){
+  .pgrid,.hgrid,.bgrid,.dist3,.fgrid2{grid-template-columns:1fr}
+  .camp4{grid-template-columns:repeat(2,1fr)}
+  .stats .in{grid-template-columns:repeat(2,1fr);gap:18px 0}
+  section{padding:54px 0}
+  .bmedia .tagbox{right:10px}
+  .fg{grid-template-columns:1fr 1fr}
+  .hero{height:64vh}
+}
+@media(max-width:520px){.camp4{grid-template-columns:1fr}.lang{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="lg" href="#top"><b>GEWEL</b><span>GLOBAL EDUCATION &amp; WELFARE</span></a>
+    <nav class="gn">
+      <a href="#vision">Vision</a>
+      <a href="#hubs">Global Network</a>
+      <a href="#campuses">Philippines Campuses</a>
+      <a href="#bridge">Bridge International School</a>
+      <a href="#district">Edu-Welfare District</a>
+      <a href="#canada">Canada</a>
+    </nav>
+    <div class="hd-r">
+      <div class="lang"><a class="on" href="#">KO</a><a href="#">EN</a><a href="#">JA</a><a href="#">ZH</a></div>
+      <a class="adm" href="#contact">Admissions</a>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#vision">Vision</a>
+    <a href="#hubs">Global Network</a>
+    <a href="#campuses">Philippines Campuses</a>
+    <a href="#bridge">Bridge International School</a>
+    <a href="#district">Edu-Welfare District</a>
+    <a href="#canada">Canada</a>
+    <a href="#contact">Admissions</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="bg" style="background-image:url('http://www.smeag.com/campus/images/SME_6840.jpg')"></div>
+  <div class="wrap hero-in">
+    <h1>A Global Education &amp; Welfare Group Designing the <em>Next 100 Years</em></h1>
+    <div class="hero-btns">
+      <a class="b-gold" href="#vision">Explore Vision</a>
+      <a class="b-line" href="#contact">Contact Global Office</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap in">
+    <div class="stat"><b>2</b><span>Global Countries</span></div>
+    <div class="stat"><b>6+</b><span>World-Class Campuses</span></div>
+    <div class="stat"><b>23ha</b><span>Edu-Welfare District</span></div>
+    <div class="stat"><b>K–SR</b><span>Lifetime Coverage</span></div>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<section class="pillars reveal" id="vision">
+  <div class="wrap">
+    <div class="kicker">Our Foundation</div>
+    <h2 class="sec">Pillars of Sustainable Prosperity</h2>
+    <div class="pgrid">
+      <div class="pcard">
+        <div class="ic">🎓</div>
+        <h3>Education</h3>
+        <p>Leading K-12 international curriculum, immersive English camps, and family-oriented learning ecosystems.</p>
+        <ul><li>K-12 International School</li><li>Seasonal Global Camps</li></ul>
+      </div>
+      <div class="pcard">
+        <div class="ic">🛡️</div>
+        <h3>Welfare</h3>
+        <p>Integrated care through specialized rehabilitation hospitals and elite nursing education programs.</p>
+        <ul><li>Rehab &amp; Sports Hospital</li><li>Professional Nursing School</li></ul>
+      </div>
+      <div class="pcard">
+        <div class="ic">🌐</div>
+        <h3>Global</h3>
+        <p>Seamless operational network bridging Asia and North America for a truly borderless future.</p>
+        <ul><li>Philippines–Canada Axis</li><li>Global Talent Exchange</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL HUBS -->
+<section class="reveal" id="hubs">
+  <div class="wrap">
+    <h2 class="sec" style="text-align:left">The Global Hubs</h2>
+    <div class="hgrid">
+      <div class="hub">
+        <div class="ph">
+          <img loading="lazy" src="http://www.smeag.com/main/images/campus/4th%20Campus%20(1).jpg" alt="Philippines hub">
+          <span class="badge dark">Operating Hub</span>
+        </div>
+        <div class="bd">
+          <h3>Philippines</h3>
+          <table>
+            <tr><td>Capital Campus</td><td class="st-run">Operating</td></tr>
+            <tr><td>Encanto Wellness Resort</td><td class="st-run">Operating</td></tr>
+            <tr><td>Baydream Edu Resort</td><td class="st-build">Under Construction</td></tr>
+            <tr><td>Tarlac 23ha Edu-Welfare District</td><td class="st-build">Master Plan</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="hub">
+        <div class="ph">
+          <img loading="lazy" src="https://pelhamhills.com/wp-content/uploads/sites/216/2026/01/PelhamHills_About.webp" alt="Canada hub">
+          <span class="badge dark">Global Expansion</span>
+        </div>
+        <div class="bd">
+          <h3>Canada</h3>
+          <table>
+            <tr><td>Pelham Hills Golf Course</td><td class="st-run">Operating</td></tr>
+            <tr><td>Ontario International School</td><td class="st-soon">Coming Soon</td></tr>
+            <tr><td>Global Exchange Center</td><td class="st-soon">Coming Soon</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUSES -->
+<section class="reveal" id="campuses" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" style="text-align:left">Philippines Network</div>
+    <h2 class="sec" style="text-align:left">World-Class Campuses</h2>
+    <div class="camp4">
+      <a class="cc" href="http://www.smeag.com/campus/1st-campus-capital.php" target="_blank" rel="noopener">
+        <div class="ph"><img loading="lazy" src="http://www.smeag.com/main/images/campus/1st%20Campus.png" alt="Capital"></div>
+        <div class="bd"><b>Capital</b><span>Metro Strategic Hub</span></div>
+      </a>
+      <a class="cc" href="http://www.smeag.com/campus/2nd-campus-encanto.php" target="_blank" rel="noopener">
+        <div class="ph"><img loading="lazy" src="http://www.smeag.com/main/images/campus/2nd%20Campus.jpg" alt="Encanto"></div>
+        <div class="bd"><b>Encanto</b><span>Wellness &amp; Retreat</span></div>
+      </a>
+      <a class="cc" href="http://www.smeag.com/campus/3rd-campus-beachfront.php" target="_blank" rel="noopener">
+        <div class="ph"><img loading="lazy" src="http://www.smeag.com/main/images/campus/3rd%20Campus.png" alt="Baydream"><span class="badge gold">Under Construction</span></div>
+        <div class="bd"><b>Baydream</b><span>Coastal Edu-Resort</span></div>
+      </a>
+      <a class="cc" href="http://www.smeag.com/campus/5th-campus-global.php" target="_blank" rel="noopener">
+        <div class="ph"><img loading="lazy" src="http://www.smeag.com/main/images/campus/5th%20Campus.png" alt="Tarlac"></div>
+        <div class="bd"><b>Tarlac</b><span>Strategic Expansion District</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section class="bridge reveal" id="bridge">
+  <div class="wrap bgrid">
+    <div class="bmedia">
+      <img loading="lazy" src="http://www.smeag.com/campus/capital/lecture%20room.jpg" alt="Bridge classroom">
+      <div class="tagbox">Leading the Global Standard</div>
+    </div>
+    <div>
+      <h2>Bridge International School</h2>
+      <ul class="blist">
+        <li>
+          <span class="bnum">01</span>
+          <div><h4>K-12 American Curriculum</h4><p>A globally recognized academic pathway fostering critical thinking and international leadership.</p></div>
+        </li>
+        <li>
+          <span class="bnum">02</span>
+          <div><h4>Junior &amp; Family Camp</h4><p>Immersive seasonal programs designed for whole-family engagement and language mastery.</p></div>
+        </li>
+        <li>
+          <span class="bnum">03</span>
+          <div><h4>Senior Camp <span class="badge gold">Future Core</span></h4><p>Elite leadership and professional development for the next generation of global visionaries.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DISTRICT -->
+<section class="reveal" id="district">
+  <div class="wrap">
+    <div class="kicker">A Vision of Care</div>
+    <h2 class="sec">Edu-Welfare District</h2>
+    <p class="sec-sub">A 23-hectare specialized zone dedicated to life-cycle welfare, medical excellence, and sports development.</p>
+    <div class="dist3">
+      <div class="dc">
+        <span class="badge line">Space Reserved</span>
+        <div class="ic">🏥</div>
+        <h4>Rehab &amp; Sports Hospital</h4>
+        <p>Advanced medical facility for athletic recovery and geriatric care.</p>
+      </div>
+      <div class="dc">
+        <span class="badge line">Space Reserved</span>
+        <div class="ic">🩺</div>
+        <h4>Nursing School</h4>
+        <p>Training the next generation of compassionate global health professionals.</p>
+      </div>
+      <div class="dc">
+        <span class="badge line">Space Reserved</span>
+        <div class="ic">🏟️</div>
+        <h4>Sports Center</h4>
+        <p>State-of-the-art training grounds and wellness facilities for residents and students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRONTIER -->
+<section class="frontier reveal" id="canada">
+  <div class="wrap">
+    <h2 class="sec" style="text-align:left">The North American Frontier</h2>
+    <div class="fgrid2">
+      <a class="fc" href="https://pelhamhills.com" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://pelhamhills.com/wp-content/uploads/sites/216/2026/01/PelhamHills_Gallery_4.webp" alt="Pelham Hills">
+        <div class="ov"></div>
+        <div class="bd">
+          <span class="badge gold">Now Operating</span>
+          <h3>Pelham Hills</h3>
+          <p>Premium 18-hole golf course &amp; clubhouse in Ontario, Canada — near Niagara.</p>
+        </div>
+      </a>
+      <div class="fc alt">
+        <img loading="lazy" src="https://pelhamhills.com/wp-content/uploads/sites/216/2026/01/PelhamHills_About.webp" alt="Canada school">
+        <div class="ov"></div>
+        <div class="bd">
+          <span class="badge line">Coming Soon</span>
+          <h3>Canada School Project</h3>
+          <p>Expanding the GEWEL pedagogical model to the heart of North America.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <h5>GEWEL</h5>
+        <p style="max-width:280px">Global Education &amp; Welfare. Building a lifetime ecosystem from kindergarten to senior living — Philippines to Canada.</p>
+      </div>
+      <div>
+        <h5>Global Offices</h5>
+        <ul><li>Cebu · Tarlac, Philippines</li><li>Niagara, Canada</li><li>Seoul, South Korea</li></ul>
+      </div>
+      <div>
+        <h5>Family Sites</h5>
+        <ul>
+          <li><a href="http://www.smeag.com" target="_blank" rel="noopener">SMEAG English Academy ↗</a></li>
+          <li><a href="https://pelhamhills.com" target="_blank" rel="noopener">Pelham Hills Golf ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul><li>info@gewel.com</li><li>Admissions &amp; Partnership</li></ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2026 GEWEL — Global Education &amp; Welfare. All rights reserved.</span>
+      <span>KO · EN · JA · ZH</span>
+    </div>
+  </div>
+</footer>
+
+<a class="ui-toggle" href="index.html" title="낮 모드로 전환"><span class="sun">☀️</span> 낮</a>
+
+<script>
+const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+burger.onclick=()=>{mmenu.classList.toggle('open');burger.textContent=mmenu.classList.contains('open')?'✕':'☰'};
+mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{mmenu.classList.remove('open');burger.textContent='☰'});
+const rs=[...document.querySelectorAll('.reveal')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+rs.forEach(r=>io.observe(r));
+</script>
+</body>
+</html>
