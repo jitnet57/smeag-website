@@ -4,6 +4,7 @@
   "private": true,
   "description": "GEWEL — Global Education & Welfare Group. Static site built from the SM Group Global Digital Blueprint.",
   "scripts": {
+    "dev": "python3 -m http.server 3000",
     "build:css": "tailwindcss -i ./src/input.css -o ./assets/app.css --minify",
     "build:html": "node build.mjs",
     "build": "npm run build:css && npm run build:html",
