@@ -21,7 +21,7 @@ export const config = {
   // Optional comma-separated IP allowlist for /admin. Empty = allow all (login still required).
   adminAllowIps: (env.ADMIN_ALLOW_IPS || '').split(',').map((s) => s.trim()).filter(Boolean),
   securityContact: env.SECURITY_CONTACT || '',
-  myInfoUrl: env.MYINFO_URL || 'http://info.smeag.com',
+  myInfoUrl: env.MYINFO_URL || 'https://smeag-estore.vercel.app/campus/',
   agencyPortalUrl: env.AGENCY_PORTAL_URL || 'http://www.smeadmin.com',
   // __Host- cookies need HTTPS; plain names are used for local http development.
   cookie: {
