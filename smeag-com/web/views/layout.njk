@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{% if title %}{{ title }} · {% endif %}SMEAG Admin</title>
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="logo" href="/admin"><i>SM</i>SMEAG Admin</a>
+<nav class="main admin-nav" aria-label="Admin">
+  {% if csrf and not loginPage %}<a href="/admin">Inquiries</a><a href="/admin/audit">Audit log</a>
+  <form method="post" action="/admin/logout" class="inline"><input type="hidden" name="_csrf" value="{{ csrf }}"><button type="submit">Sign out</button></form>{% endif %}
+  <a href="/" rel="noopener">View site</a>
+</nav>
+</div></header>
+<main id="main"><div class="page">{% block main %}{% endblock %}</div></main>
+</body>
+</html>

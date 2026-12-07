@@ -1,0 +1,18 @@
+#header .header-body {		
+		background: url("/legacy/latest-news/images/news.jpg") no-repeat center center !important;
+		/* min-height: 500px; */
+		min-height: 420px;
+		background-size: cover;
+		position: relative; 
+	}
+#header .header-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+	display: wrap;
+    background-color: rgba(0, 0, 0, 0.5); /* Adjust the color and opacity as needed */
+    z-index: 1; /* Place the overlay in front of the image */
+}

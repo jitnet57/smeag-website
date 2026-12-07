@@ -1,0 +1,31 @@
+{% extends "layout.njk" %}
+{% block main %}
+<section class="band"><div class="wrap">
+<h1>Inquiries <span class="note">({{ data.total }})</span></h1>
+<form class="filters" method="get" action="/admin">
+  <select name="status" aria-label="Status"><option value="">All statuses</option>{% for s in statuses %}<option{% if s == status %} selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <input name="q" value="{{ q }}" maxlength="80" placeholder="Name or e-mail" aria-label="Search">
+  <button class="chip" type="submit">Filter</button>
+</form>
+{% if not data.items.length %}<p class="note">No inquiries match.</p>{% endif %}
+<div class="inq">
+{% for i in data.items %}
+<article class="card">
+  <div class="row"><b>#{{ i.id }} · {{ i.name }}</b><span class="tag{% if i.status == 'new' %} or{% endif %}">{{ i.status }}</span></div>
+  <p class="note m0">{{ i.created_at | replace('T', ' ') | truncate(16, true, '') }} UTC · {{ i.email }} · {{ i.nationality }} · {{ i.messenger }}{% if i.messenger_id %}: {{ i.messenger_id }}{% endif %}</p>
+  {% if i.subject %}<p class="m0"><b>{{ i.subject }}</b></p>{% endif %}
+  <p class="m0">{% if i.gender %}<span class="tag">{{ i.gender }}</span>{% endif %}{% if i.campus %}<span class="tag">{{ i.campus }}</span>{% endif %}{% if i.course %}<span class="tag">{{ i.course }}</span>{% endif %}</p>
+  <p class="msg">{{ i.message }}</p>
+  <form method="post" action="/admin/inquiries/{{ i.id }}/status" class="row">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <select name="status" aria-label="Status for #{{ i.id }}">{% for s in statuses %}<option{% if s == i.status %} selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+    <button class="chip" type="submit">Update</button>
+  </form>
+</article>
+{% endfor %}
+</div>
+{% if data.pages > 1 %}<nav class="filters mt" aria-label="Pages">
+{% for p in range(1, data.pages + 1) %}<a class="chip" href="/admin?{{ base }}{% if base %}&amp;{% endif %}page={{ p }}"{% if p == data.page %} aria-current="true"{% endif %}>{{ p }}</a>{% endfor %}
+</nav>{% endif %}
+</div></section>
+{% endblock %}

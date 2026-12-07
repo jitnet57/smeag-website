@@ -1,0 +1,51 @@
+/* SMEAG website chatbot widget (public/js/chatbot.js). Everything is scoped under .smc. */
+.smc { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font: 14px/1.5 'Open Sans', Arial, sans-serif; }
+.smc button { font: inherit; cursor: pointer; }
+.smc-fab {
+  border: 0; border-radius: 28px; padding: 12px 20px; background: #E8501E; color: #FFF; font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.smc-fab:hover { background: #C9410F; }
+.smc-panel {
+  position: absolute; right: 0; bottom: 60px; width: 380px; max-width: calc(100vw - 24px); height: 600px; max-height: calc(100vh - 100px);
+  display: flex; flex-direction: column; background: #FFF; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .28);
+}
+.smc-panel[hidden] { display: none; }
+.smc-head { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #1F2A44; color: #FFF; }
+.smc-title { flex: 1; font-size: 15px; }
+.smc-langs { display: flex; }
+.smc-lang, .smc-voice, .smc-close {
+  border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #FFF; padding: 2px 8px; font-size: 12px;
+}
+.smc-lang:first-child { border-radius: 10px 0 0 10px; }
+.smc-lang:last-child { border-radius: 0 10px 10px 0; border-left: 0; }
+.smc-lang[aria-pressed="true"] { background: #FFF; color: #1F2A44; }
+.smc-voice { border-radius: 10px; }
+.smc-close { border: 0; font-size: 20px; line-height: 1; padding: 0 4px; }
+.smc-log { flex: 1; overflow-y: auto; padding: 12px; background: #F4F6FA; }
+.smc-msg { max-width: 88%; margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; white-space: pre-wrap; word-break: break-word; }
+.smc-msg.user { margin-left: auto; background: #E8501E; color: #FFF; border-bottom-right-radius: 4px; }
+.smc-msg.bot { background: #FFF; border: 1px solid #E1E5EE; border-bottom-left-radius: 4px; color: #222; }
+.smc-msg.wait { color: #999; }
+.smc-play {
+  display: inline-block; margin-top: 6px; border: 1px solid #1F2A44; border-radius: 12px; background: #FFF; color: #1F2A44;
+  padding: 1px 10px; font-size: 12px;
+}
+.smc-play.on { background: #1F2A44; color: #FFF; }
+.smc-qt { padding: 6px 12px 0; font-size: 12px; color: #6B7280; border-top: 1px solid #E5E7EB; }
+.smc-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 92px; overflow-y: auto; padding: 6px 12px 8px; }
+.smc-chip {
+  flex: 0 0 auto; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border: 1px solid #E8501E; border-radius: 14px; background: #FFF6F2; color: #B53A0E; padding: 4px 10px; font-size: 12px;
+}
+.smc-chip:hover { background: #FFE6DB; }
+.smc-form { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid #E5E7EB; }
+.smc-input { flex: 1; min-width: 0; border: 1px solid #CBD2DC; border-radius: 18px; padding: 8px 12px; font: inherit; }
+.smc-send { border: 0; border-radius: 18px; background: #1F2A44; color: #FFF; padding: 0 14px; }
+.smc-send:disabled { opacity: .5; }
+.smc-foot { display: block; padding: 6px 12px 10px; text-align: center; font-size: 12px; font-weight: 700; color: #E8501E; text-decoration: none; }
+@media (max-width: 480px) {
+  .smc { right: 12px; bottom: 12px; }
+  .smc-panel { height: calc(100vh - 90px); }
+}

@@ -1,0 +1,11 @@
+#header .header-body {		
+		background: url("/legacy/student-service/images/STUDENTSERVICE1.jpg") no-repeat center top !important;
+		/* min-height: 500px; */
+		min-height: 420px;
+		background-size: cover;
+		position: relative; 
+	}
+
+body{
+		text-align:left;
+	}

@@ -1,0 +1,13 @@
+footer td {
+		border: 0px !important;
+		font-size: 12px;
+		color: white;
+		line-height: 17px;
+		padding: 5px 8px;
+		font-family: "Open Sans";
+		border: none !important;
+			}
+			
+	#tablestyle1 th, tr, td, #customers th {
+		border: 0 solid #ddd;
+			}

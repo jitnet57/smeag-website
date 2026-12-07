@@ -1,0 +1,15 @@
+{% extends "layout.njk" %}
+{% set loginPage = true %}
+{% block main %}
+<section class="band"><div class="wrap narrow">
+<h1>Admin sign-in</h1>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+<form class="f" method="post" action="/admin/login">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <label>Username<input name="username" required maxlength="40" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+  <label>Password<input name="password" type="password" required maxlength="200" autocomplete="current-password"></label>
+  <button class="cta" type="submit">Sign in</button>
+  <p class="note">Accounts lock for 15 minutes after 5 failed attempts. Sessions expire after 30 minutes.</p>
+</form>
+</div></section>
+{% endblock %}

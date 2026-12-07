@@ -1,0 +1,10 @@
+{% extends "layout.njk" %}
+{% from "partials/macros.njk" import stack %}
+{% block main %}
+<section class="band"><div class="wrap">
+<h1>Audit log <span class="note">(latest 100)</span></h1>
+<div class="scroll"><table class="stack"><thead><tr><th>Time (UTC)</th><th>Account</th><th>Action</th><th>Detail</th></tr></thead><tbody>
+{% for r in rows %}<tr><td data-l="Time" class="t">{{ r.at | replace('T', ' ') | truncate(19, true, '') }}</td><td data-l="Account">{{ r.actor }}</td><td data-l="Action"><span class="tag{% if 'fail' in r.action or 'lock' in r.action %} or{% endif %}">{{ r.action }}</span></td><td data-l="Detail">{{ r.detail }}</td></tr>{% endfor %}
+</tbody></table></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title or 'SMEAG GLOBAL EDUCATION' }}</title>
+<link rel="icon" href="/legacy/images/favicon.ico" type="image/x-icon">
+{% for href in page.css or defaultCss %}<link rel="stylesheet" href="{{ href }}">
+{% endfor %}<link rel="stylesheet" href="/legacy/_gen/inline.css">
+<link rel="stylesheet" href="/static/css/legacy-shim.css">
+<link rel="stylesheet" href="/static/css/chatbot.css">
+<script src="/static/js/legacy.js" defer></script>
+<script src="/static/js/chatbot.js" defer></script>
+</head>
+<body>
+{% include "legacy/header.njk" %}
+{% block main %}{% include pageView %}{% endblock %}
+{% include "legacy/footer.njk" %}
+</body>
+</html>

@@ -1,0 +1,267 @@
+#header .header-body {		
+		background: url("/legacy/student-service/images/STUDENTSERVICE1.jpg") no-repeat center center !important;
+		/* min-height: 500px; */
+		min-height: 420px;
+		background-size: cover;
+		position: relative; 
+	}
+
+	#preloader {
+		display:none;
+	}
+	
+		div.line_spacing {
+	line-height: 1.5;
+	}
+
+	.breadcrumb > li + li:before {
+	    color: #ccc;
+	    content: "•";
+	    padding: 0 20px;
+	    font-size: 12px;	
+	}
+
+	.breadcrumb{
+		font-size: 14px;
+		font-weight: 400;
+		font-family: sans-serif;
+		background-color: transparent !important;
+	    border-bottom: 1px solid #eee;
+	    padding: 13px 0;
+	}
+
+	.breadcrumb li a{		
+		color: black;
+	}
+
+	.description-content{
+		padding-top:5% !important;
+	}
+
+	@media screen and (max-width: 992px){
+		.description-content{
+			padding-top:7% !important;
+		}
+	}
+
+	@media screen and (max-width: 991px){
+		.description-content{
+			padding-left:12% !important;
+			padding-top:9% !important;
+		}
+	}
+
+	@media screen and (max-width: 767px){
+		.description-content{
+			padding-top:5% !important;
+			text-align: left;
+		}
+		.description-content p{
+			text-align: left;
+		}
+		.single-curses-contert{
+			text-align:center;
+		}
+		.single-curses-contert p{
+			text-align:left;
+		}
+	}
+	
+		table#t01 {
+	border-collapse: collapse;
+	width: 100%;
+	}
+	
+	table#t01 td {
+	font-size: 14px;
+	font-weight: 400;
+	font-family: sans-serif;
+	padding: 5px;
+	border-spacing: 0px;
+	border-collapse: collapse;
+	text-align: left;
+	}
+	
+	table#t01 th, table.fs_style_33 th, table.fs_style_38 th{ 
+	background-color: #ffffff;
+	height: 50px;
+	}
+	
+	
+	/**/
+	
+	
+	
+.vc_column-inner::after, .vc_column-inner::before {
+    content: " ";
+    display: table;
+}
+*, :after, :before {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.thim-buy-now-desc:before {
+    width: 4px;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    position: absolute;
+    content: '';
+    background: #f26522;
+}
+	
+	.thim-buy-now-desc {
+    position: relative;
+    padding-left: 20px;
+}
+
+.vc_row:after {
+    clear: both;
+}
+.vc_row:after, .vc_row:before {
+    content: " ";
+    display: table;
+}
+*, :after, :before {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+/**/
+
+element.style {
+}
+.vc_row.wpb_row {
+    margin-bottom: 30px;
+}
+.vc_row {
+    margin-left: -15px;
+    margin-right: -15px;
+}
+* {
+    margin: 0;
+    padding: 0;
+}
+*, :after, :before {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+user agent stylesheet
+div {
+    display: block;
+}
+
+/************************* Navigation *************************/
+	/* Navigation Background */
+	header .header-body .edu-navbar {
+		background-color: rgba(255, 255, 255, .85);
+	}
+	/* Navigation Inactive Links Color */
+		header .header-body .edu-navbar .edu-nav .nav li a {
+		color: #2d3436;
+	}
+	/* Navigation Link Padding */
+	header .header-body .edu-navbar .edu-nav .nav li {
+		margin-left: 0;
+	}
+	/* Navigation Link Padding */
+	header .header-body .edu-navbar .edu-nav .nav li a {
+		padding-left: 20px;
+		padding-right: 20px;
+		margin-bottom: 0px;
+	}
+	header .header-body .edu-navbar .edu-nav .nav li.active a {
+		color: white;
+	}
+	/* Navigation Link Active Background Color */
+	header .header-body .edu-navbar .edu-nav .nav li.active {
+    	background-color: #f26522;
+		color: white;
+	}
+	/* Navigation Link Hover Background Color */
+	header .header-body .edu-navbar .edu-nav .nav li a:hover {
+    	background-color: #f26522;
+		color: white;
+	}
+	/* Navigation Container Padding  */
+	header .header-body .edu-navbar {
+		padding: 0;
+	}
+	/* Navigation Border  */
+	.navbar {
+    	border: 0;
+	}
+	/* Navigation Border Bottom */
+	header .header-body .edu-navbar .edu-nav .nav li.active a:before, header .header-body .edu-navbar .edu-nav .nav li:hover a::before, header .header-body .edu-navbar .edu-nav .nav li:focus a::before {	
+		background-color: white;
+		display: none;
+	}
+	/* Navigation Sticky Padding */
+	header .header-body .is-sticky .edu-navbar {
+		/*padding: 0;*/
+	}
+	/* Navigation Sticky Active Background Color */
+	header .header-body .is-sticky .edu-navbar .edu-nav .nav li.active a {
+		color: white;
+	}
+	/* Navigation Sticky Hover Background Color */
+	header .header-body .is-sticky .edu-navbar .edu-nav .nav li a:hover {
+		color: white;
+	}
+	/* Navigation Diamond Color */
+	header .header-body .edu-navbar .edu-nav .nav li ul.dropdown::before {
+    	background: #90c31f;
+	}
+	/* Navigation Dropdown Link Color */
+	header .header-body .edu-navbar .edu-nav .nav li ul.dropdown li a:hover {
+    	color: white;
+	}
+	/* Navigation Dropdown Background Color */
+	header .header-body .edu-navbar .edu-nav .nav li ul.dropdown li a:hover {
+    	background: #f26522;
+	}
+	/* Navigation Dropdown Spacing */
+	header .header-body .is-sticky .edu-navbar .edu-nav .nav li ul.dropdown {
+    	margin-top: 8px;
+	}
+	/* TRANSLATE */
+	header .header-body .edu-navbar .edu-nav .nav li:last-child a {
+		padding-top: 23px;
+		padding-bottom: 23px;
+		padding-left: 20px;
+		padding-right: 20px;
+		margin-top: 0;
+	}
+	/* Navigation Dropdown Width */
+	header .header-body .edu-navbar .edu-nav .nav li:hover ul.dropdown {
+    	width: 330px !important;
+	}
+	/* Navigation */
+	@media screen and (max-width: 1199px) {
+		.navbar-header {
+			margin-left: 375px !important;
+		}
+	}
+	@media screen and (max-width: 991px) {
+		.navbar-header {
+			margin-left: 275px !important;
+		}
+		header .header-body .edu-navbar .edu-nav .nav li a {
+			font-size: 9px;
+		}
+	}
+	@media screen and (max-width: 767px) {
+		.navbar-header {
+			margin-left: 0 !important;
+		}
+	}
+	/* Nav margin-top when reach breaking point */
+	@media screen and (max-width: 991px) {
+		.nav.navbar-nav {
+			margin-top: 30px;
+		}
+	}

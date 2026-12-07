@@ -1,0 +1,16 @@
+{% macro crumb(parts) %}<div class="crumb"><a href="/">Home</a>{% for p in parts %} / {{ p }}{% endfor %}</div>{% endmacro %}
+
+{# Table whose rows turn into labelled cards on narrow screens (labels rendered server-side). #}
+{% macro stack(head, rows, nowrap=[]) %}
+<div class="scroll"><table class="stack"><thead><tr>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in rows %}<tr>{% for cell in r %}<td data-l="{{ head[loop.index0] }}"{% if loop.index0 in nowrap %} class="t"{% endif %}>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}
+
+{% macro courseCard(x) %}
+<a class="card" href="/courses/{{ x.id }}"><span class="tag or">{{ x.grp }}</span><h3>{{ x.name }}</h3>
+<ul>{% for p in x.pts.slice(0, 3) %}<li>{{ p }}</li>{% endfor %}</ul>
+<div>{% for k in x.campuses %}<span class="tag">{{ k.n }}. {{ k.name }}</span>{% endfor %}</div></a>
+{% endmacro %}
+
+{% macro statusTag(s) %}<span class="tag{% if s != 'Open' %} or{% endif %}">{{ s }}</span>{% endmacro %}

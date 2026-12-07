@@ -1,0 +1,41 @@
+#afc_sidebar_6683{
+
+        background:#00ff0000;
+        position:fixed;
+        top:0px;
+        left:0px;
+        width:50px;
+        margin:360px 0px 0px 0px;
+        z-index:999999;
+        padding:10px;
+        color:#ffffff;
+    }
+    
+    .afc_popup .img{
+        position:absolute; 
+        top:-15px; 
+        right:-15px;
+    }
+
+    @media screen and (min-width:481px) and (max-width:768px){
+
+    }
+
+    @media only screen and (min-width: 321px) and (max-width: 480px) {
+        .afc_popup {
+            margin:0 !important;
+        }
+
+        .afc_popup iframe{
+            width:100% !important;
+            }
+    }
+
+    @media only screen and (max-width: 320px) {
+
+    .afc_popup{margin:0 !important;}
+
+    .afc_popup iframe{
+        width:100% !important;
+        }
+    }

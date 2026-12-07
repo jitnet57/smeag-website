@@ -1,0 +1,68 @@
+# Production stack: Caddy (HTTPS) -> Node web -> FastAPI (internal only).
+# Secrets come from .env next to this file (see .env.example). Never commit .env.
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+    depends_on: [web]
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      TRUST_PROXY: "1"
+      API_URL: http://api:8000
+      SITE_URL: https://${DOMAIN}
+      SMEAG_SERVICE_TOKEN: ${SMEAG_SERVICE_TOKEN}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      ADMIN_ALLOW_IPS: ${ADMIN_ALLOW_IPS:-}
+      SECURITY_CONTACT: ${SECURITY_CONTACT:-}
+    networks: [edge, internal]
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SMEAG_ENV: production
+      SMEAG_DATABASE_URL: ${SMEAG_DATABASE_URL:-sqlite:////data/smeag.db}
+      SMEAG_SERVICE_TOKEN: ${SMEAG_SERVICE_TOKEN}
+      SMEAG_JWT_SECRET: ${SMEAG_JWT_SECRET}
+      SMEAG_IP_HASH_SALT: ${SMEAG_IP_HASH_SALT}
+      SMEAG_ALLOWED_HOSTS: '["api", "127.0.0.1"]'
+      SMEAG_SMTP_HOST: ${SMEAG_SMTP_HOST:-}
+      SMEAG_SMTP_PORT: ${SMEAG_SMTP_PORT:-587}
+      SMEAG_SMTP_USER: ${SMEAG_SMTP_USER:-}
+      SMEAG_SMTP_PASSWORD: ${SMEAG_SMTP_PASSWORD:-}
+      SMEAG_MAIL_FROM: ${SMEAG_MAIL_FROM:-}
+      SMEAG_MAIL_TO: ${SMEAG_MAIL_TO:-}
+    volumes: [api_data:/data]
+    networks: [internal]   # no published ports: unreachable from outside
+
+networks:
+  edge: {}
+  internal: { internal: true }
+
+volumes:
+  caddy_data: {}
+  caddy_config: {}
+  api_data: {}

@@ -1,0 +1,15 @@
+.contact-area-02 .thim-widget-tab {
+         margin-bottom: 60px;
+         }
+
+         .contact-area-02 .thim-widget-tab .nav-tabs {
+            background-color: #f9f9f9;
+         }
+
+         .contact-area-02 .thim-widget-tab .nav-tabs li.active a {
+            border-top: 4px solid #f26522;
+         }
+
+         .contact-area-02 .thim-widget-tab .tab-content {
+             padding: 20px 10px 0px 10px ;
+          }

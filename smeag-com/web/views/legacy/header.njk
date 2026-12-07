@@ -1,0 +1,158 @@
+{% raw %}<header id="header"> 
+    
+	
+     
+
+	
+	<div class="header-body ls-c5c2baf8">    
+		<nav class="navbar edu-navbar">
+			<div class="container">
+				<div class="navbar-header">
+					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+						<span class="sr-only">Toggle navigation</span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+					<a href="/" class="navbar-brand  data-scroll"><img src="/legacy/main/images/smeag.png" class="header-logo" alt="" loading="lazy"></a>  
+				</div>
+
+				<div class="collapse navbar-collapse edu-nav main-menu" id="bs-example-navbar-collapse-1">
+					<ul class="nav navbar-nav pull-right">  
+							<li {% endraw %}{% if nav == 'home' %}class="active"{% endif %}{% raw %}><a data-scroll="" href="/">Home</a>
+							</li>
+							<li {% endraw %}{% if nav == 'about' %}class="active"{% endif %}{% raw %}><a data-scroll="" href="/about_us/about_us">ABOUT US</a></li>
+							<li {% endraw %}{% if nav == 'campus' %}class="active"{% endif %}{% raw %}><a data-scroll="" href="/campus/1st-campus-capital">Campus</a>
+								
+								<ul class="dropdown list-unstyled">
+									<li><a href="/campus/1st-campus-capital">1st Campus - CAPITAL</a></li>
+									<li><a href="/campus/2nd-campus-encanto">2nd Campus - ENCANTO</a></li>
+									<li><a href="/campus/3rd-campus-beachfront">3rd Campus - BEACHFRONT</a></li>
+									<li><a href="/campus/4th-campus-poolvillas">4th Campus - POOL VILLAS</a></li>
+									<li><a href="/campus/5th-campus-global">5th Campus - K to 12 GLOBAL SCHOOL</a></li>
+									
+								</ul>
+								
+							</li>
+							<li {% endraw %}{% if nav == 'course' %}class="active"{% endif %}{% raw %}><a data-scroll="" href="/course/course-esl-by-cambridge">Course</a>
+								
+								<ul class="dropdown list-unstyled">
+									<li><a href="/course/course-esl-by-cambridge">ESL BY CAMBRIDGE</a></li> 
+									<li><a href="/course/course-speaking-master">SPEAKING MASTER</a></li>
+									<li><a href="/course/course-ielts">IELTS</a></li>
+									<li><a href="/course/course-toefl">TOEFL</a></li>
+									<li><a href="/course/course-toeic">TOEIC</a></li>
+									<li><a href="/course/course-business-english">BUSINESS ENGLISH</a></li>
+									
+									<li><a href="/course/course-family-program">FAMILY PROGRAM</a></li>
+									<li><a href="https://www.smeagschool.com/junior-camp/junior_camp.php" target="_blank" rel="noopener noreferrer">JUNIOR CAMP</a></li>
+									<li><a href="/course/course-family-camp">FAMILY CAMP</a></li>
+								</ul>
+								
+							</li>
+							<li {% endraw %}{% if nav == 'service' %}class="active"{% endif %}{% raw %}><a data-scroll="" href="/student-service/registration-procedure">Student Service</a>
+								<ul class="list-unstyled dropdown">
+									<li><a href="/student-service/registration-procedure">REGISTRATION PROCEDURE</a></li> 
+									<li><a href="/student-service/student-service">STUDENT SERVICE</a></li>
+									<li><a href="/student-service/general-policies">GENERAL POLICIES</a></li>
+									<li><a href="/student-service/activity">ACTIVITY</a></li>
+									<li><a href="/student-service/volunteer-activity">VOLUNTEER ACTIVITY</a></li>
+									
+									<li><a href="/student-service/admissiondate_check">ADMISSION DATE</a></li>
+									
+									<li><a href="/student-service/tuitionfee_check">TUITION FEE</a></li>
+									
+									<li><a href="/student-service/agency_list">AGENCY INFO</a></li>
+									
+									<li class="dropdown-list-box-02">
+									 <a href="/student-service/epilogue_review">EPILOGUE<i class="fa fa-angle-right menu-icon"></i></a>
+									   <ul class="dropdown-list_2 list-unstyled">
+										 <li><a href="/student-service/epilogue_review">REVIEW</a></li>
+										 <li><a href="/student-service/epilogue_travel">TRAVEL</a></li>
+										 <li><a href="/student-service/epilogue_food">FOOD</a></li>
+										 <li><a href="/student-service/video">VIDEO</a></li>
+									   </ul>
+									</li>
+								</ul>
+							</li>
+							
+							
+							<li><a data-scroll="" href="http://info.smeag.com" target="_blank" rel="noopener noreferrer">MY INFO</a></li> 
+							<li><a data-scroll="" href="http://www.smeadmin.com" target="_blank" rel="noopener noreferrer">AGENCY</a></li> 
+							
+							<li {% endraw %}{% if nav == 'contact' %}class="active"{% endif %}{% raw %}><a data-scroll="" href="/contact-us/contact">Contact</a></li> 
+							<li><a data-scroll="" href="#">Translate</a>
+								<ul class="list-unstyled dropdown ls-0ad4d68b">
+									<li>								
+									  <a href="{% endraw %}/translate/ar?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f01.png" height="24" width="24" alt="Arabic" loading="lazy"> &nbsp; Arabic</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/zh-CN?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f02.png" height="24" width="24" alt="Chinese (Simplified)" loading="lazy"> &nbsp; Chinese (Simplified)</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/zh-TW?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f03.png" height="24" width="24" alt="Chinese (Traditional)" loading="lazy"> &nbsp; Chinese (Traditional)</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/en?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f04.png" height="24" width="24" alt="English" loading="lazy"> &nbsp; English</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/id?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f05.png" height="24" width="24" alt="Indonesian" loading="lazy"> &nbsp; Indonesian</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/it?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f06.png" height="24" width="24" alt="Italian" loading="lazy"> &nbsp; Italian</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/ja?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f07.png" height="24" width="24" alt="Japanese" loading="lazy"> &nbsp; Japanese</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/ko?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f08.png" height="24" width="24" alt="Korean" loading="lazy"> &nbsp; Korean</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/mn?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f10.png" height="24" width="24" alt="Mongolian" loading="lazy"> &nbsp; Mongolian</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/ru?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f09.png" height="24" width="24" alt="Russian" loading="lazy"> &nbsp; Russian</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/es?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f11.png" height="24" width="24" alt="Spanish" loading="lazy"> &nbsp; Spanish</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/th?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f12.png" height="24" width="24" alt="Thai" loading="lazy"> &nbsp; Thai</a>
+									</li>
+									<li>								
+									  <a href="{% endraw %}/translate/vi?from={{ currentPath | urlencode }}{% raw %}" rel="nofollow">
+									  <img class="flag" src="/legacy/main/flag/f13.png" height="24" width="24" alt="Vietnamese" loading="lazy"> &nbsp; Vietnamese</a>
+									</li>
+					
+								</ul>
+								
+							</li>  
+							 
+						</ul> 
+					</div>
+				</div>
+			</nav>
+		</div>	
+		 
+
+	
+	
+
+
+
+
+
+
+{% endraw %}{% include headerView %}{% raw %}</header>{% endraw %}

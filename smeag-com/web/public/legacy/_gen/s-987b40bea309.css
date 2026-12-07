@@ -1,0 +1,115 @@
+#header .header-body {		
+		background: url("/legacy/student-service/images/STUDENTSERVICE1.jpg") no-repeat center center !important;
+		/* min-height: 500px; */
+		min-height: 420px;
+		background-size: cover;
+		position: relative; 
+	}
+
+	#preloader {
+		display:none;
+	}
+
+	.breadcrumb > li + li:before {
+	    color: #ccc;
+	    content: "•" !important;
+	    padding: 0 20px;
+	    font-size: 12px;	
+	}
+
+	.breadcrumb{
+		font-size: 14px;
+		font-weight: 400;
+		font-family: sans-serif;
+		background-color: transparent !important;
+	    border-bottom: 1px solid #eee;
+	    padding: 13px 0;
+	}
+
+	.breadcrumb li a{		
+		color: black;
+	}
+
+	
+	.description-content{
+		padding-top:5% !important;
+	}
+
+	@media screen and (max-width: 992px){
+		.description-content{
+			padding-top:7% !important;
+		}
+	}
+
+	@media screen and (max-width: 991px){
+		.description-content{
+			padding-left:12% !important;
+			padding-top:9% !important;
+		}
+	}
+
+	@media screen and (max-width: 767px){
+		.description-content{
+			padding-top:5% !important;
+			text-align: left;
+		}
+		.description-content p{
+			text-align: left;
+		}
+		.single-curses-contert{
+			text-align:center;
+		}
+		.single-curses-contert p{
+			text-align:left;
+		}
+	}
+	@media only screen and (max-width: 415px) and (min-width: 300px){
+		table.styled1 td, table.styled1 th{
+			 font-size:10px;
+			 zoom: 0.6;
+			 /*
+			 -webkit-transform:scale(0.15);
+			   display: inline-block; */
+		}	
+	}
+	
+	
+	.contact .contact-area-02 {
+	    padding: 0px 0;
+	}		
+	.contact .contact-area-02 .contact-info .contact-box .single-address-box {
+	    padding: 30px 0;
+	    border-top: 1px solid #f26522;
+	}
+	.contact .contact-area-02 .contact-info .contact-box .single-address-box .single-address i {
+	    float: left;
+	    font-size: 25px;
+	    height: 40px;
+	    line-height: 30px;
+	    width: 30px;
+	    color: #f26522;
+	    margin-right: 15px;
+	}
+	
+	.contact .contact-area-02 .contact-info .contact-box .single-address-box ul li i {
+	    border: 1px solid #f26522;
+	    border-radius: 100%;
+	    color: #f26522;
+	    height: 40px;
+	    padding: 10px;
+	    width: 40px;
+	    font-size: 18px;
+	    text-align: center;
+	    transition: all 0.3s ease-in-out;
+	}
+    .contact .contact-area-02 .contact-form .input-contact-form form input[type="submit"] {
+	    background: #f26522;
+	    border-radius: 0;
+	    color: #fff;
+	    border: none;
+	    font-size: 15px;
+	    font-weight: 500;
+	    margin-top: 20px;
+	    height: 40px;
+	    text-transform: uppercase;
+	}

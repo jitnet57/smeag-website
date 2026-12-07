@@ -1,0 +1,65 @@
+{# Same markup and classes as the old #cform, posting to our own handler instead of contact_ok1.php. #}
+{% macro err(f) %}{% if errors and errors[f] %}<span class="help-block legacy-err" id="e-{{ f }}">{{ errors[f] }}</span>{% endif %}{% endmacro %}
+{% macro inv(f) %}{% if errors and errors[f] %} aria-invalid="true" aria-describedby="e-{{ f }}"{% endif %}{% endmacro %}
+<form method="post" action="/contact-us/contact" name="cform" id="cform" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    {% if errors and (errors | length) %}<div class="alert alert-danger" role="alert">Please check the fields marked below.</div>{% endif %}
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group{% if errors and errors.name %} has-error{% endif %}">
+                <input type="text" class="form-control" placeholder="Name" name="name" id="name" maxlength="80" autocomplete="name" required value="{{ values.name }}"{{ inv('name') }}>{{ err('name') }}
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group{% if errors and errors.email %} has-error{% endif %}">
+                <input type="email" class="form-control" placeholder="Email" name="email" id="email" maxlength="254" autocomplete="email" required value="{{ values.email }}"{{ inv('email') }}>{{ err('email') }}
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <select class="form-control" name="gender" id="gender">
+                    {% for g in ['Male', 'Female'] %}<option value="{{ g }}"{% if values.gender == g %} selected{% endif %}>{{ g }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <select class="form-control" name="nationality" id="nation">
+                    {% for n in nationalities %}<option value="{{ n }}"{% if values.nationality == n %} selected{% endif %}>{{ n }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group">
+                <select class="form-control" name="messenger" id="snstype">
+                    {% for m in messengers %}<option value="{{ m }}"{% if values.messenger == m %} selected{% endif %}>{{ m }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group{% if errors and errors.messenger_id %} has-error{% endif %}">
+                <input type="text" class="form-control" placeholder="SNS ID" name="messenger_id" id="snsid" maxlength="80" value="{{ values.messenger_id }}"{{ inv('messenger_id') }}>{{ err('messenger_id') }}
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group{% if errors and errors.subject %} has-error{% endif %}">
+                <input type="text" class="form-control" placeholder="Subject" name="subject" id="subject" maxlength="150" value="{{ values.subject }}"{{ inv('subject') }}>{{ err('subject') }}
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group{% if errors and errors.message %} has-error{% endif %}">
+                <textarea class="form-control" rows="6" placeholder="Message" name="message" id="comments" maxlength="3000" required{{ inv('message') }}>{{ values.message }}</textarea>{{ err('message') }}
+            </div>
+        </div>
+        {# Honeypot: hidden from people and assistive tech; bots fill it in. #}
+        <div class="legacy-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="col-sm-12">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <input type="submit" value="Send Message" class="btn btn-primary">
+                    <div class="submitting"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
