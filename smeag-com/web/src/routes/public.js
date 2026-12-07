@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { api, getContent } from '../api.js';
+import { api, ApiDown, getContent } from '../api.js';
 import { config } from '../config.js';
 import { csrfToken, verifyCsrf } from '../csrf.js';
 import { legacyLocals, MANIFEST, messageLocals } from '../legacy.js';
@@ -28,8 +28,20 @@ const contactLimiter = rateLimit({
     'You have sent several inquiries already. Please wait 15 minutes and try again.', { backHref: CONTACT, backLabel: 'Back to Contact' })),
 });
 
+// Used when the content API is unreachable, so the contact page still renders (mirrors api/app/content.py).
+const FALLBACK_LISTS = {
+  nationalities: ['Korean', 'Japanese', 'Chinese', 'Mongolian', 'Russian', 'Vietnamese', 'Taiwanese', 'Arabic', 'Turkish', 'Etc'],
+  messengers: ['Kakaotalk', 'Line', 'Facebook', 'Skype', 'WeChat', 'QQ', 'Zalo', 'Viber', 'Vkontakte'],
+};
+
 async function renderContact(req, res, { values = {}, errors = {}, status = 200 } = {}) {
-  const c = await getContent();
+  let c;
+  try {
+    c = await getContent();
+  } catch (err) {
+    if (!(err instanceof ApiDown)) throw err;
+    c = FALLBACK_LISTS;
+  }
   res.status(status).render('legacy/layout.njk', {
     ...legacyLocals(CONTACT), csrf: csrfToken(req, res), values, errors,
     nationalities: c.nationalities, messengers: c.messengers,
@@ -68,6 +80,12 @@ pub.post(CONTACT, contactLimiter, verifyCsrf, async (req, res, next) => {
     }
     throw new Error(`inquiry API status ${status}`);
   } catch (err) {
+    if (err instanceof ApiDown) {
+      console.error(`[api] contact POST: ${err.message}`);
+      return res.status(503).render('legacy/message.njk', messageLocals('Please e-mail us',
+        'We could not send your message online just now. Please e-mail infocebu@smeagschool.com (CAPITAL) '
+        + 'or info@smeagschool.com (GLOBAL SCHOOL) and we will reply soon.', { backHref: CONTACT, backLabel: 'Back to Contact' }));
+    }
     return next(err);
   }
 });
