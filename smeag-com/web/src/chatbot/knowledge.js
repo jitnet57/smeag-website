@@ -48,7 +48,7 @@ export const KNOWLEDGE = `# Organization
 - ESL by Cambridge (KET/PET/FCE/CAE): 1:1 R/W/L/S + 1:4 Discussion + electives (Sitcom, Movie, Speak Up, Pronunciation, Music). Capital, Encanto, Global School.
 - Speaking Master (Starter~Master): 1:1 General/Academic Speaking, 1:4 Discussion, Toastmasters special class, weekly TOEIC Speaking mock test. Capital.
 - IELTS (Pre-IELTS, 5.5 / 6.0 / 6.5 / 7.0): 1:1 Speaking & Writing, 1:4 Reading, 1:8 Listening, weekly mock test. Capital. Course 4 = 6.5 Guarantee; entry requirement for Course 4 is SMEAG 3H or IELTS 6.0.
-- TOEFL (Pre-TOEFL, 60 / 80 / 90 / 100): 1:1 Speaking & Writing, 1:4 Reading, 1:8 Listening. Capital.
+- TOEFL (Pre-TOEFL, 3.5(60) / 4.0(80) / 4.5(90) / 5.0(100)): 1:1 Speaking & Writing, 1:4 Reading, 1:8 Listening. Capital.
 - TOEIC (Intro, 600 / 700 / 800 / 900): 1:1 Foundation & Reading, 1:4 Listening. Capital.
 - Business English (Business 1~3, based on Cambridge Linguaskill): 6 hours of 1:1 a day + business presentation in the last week. Capital.
 - Family Program: child Cambridge YLE (Starter~PET) / parent ESL; 1:1 + 1:4 + activities (swimming, zumba, art, cooking). Capital.
