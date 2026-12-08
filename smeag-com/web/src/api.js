@@ -1,9 +1,15 @@
+import { handle } from './backend.js';
 import { config } from './config.js';
+import { ApiDown } from './errors.js';
 
-export class ApiDown extends Error {}
+export { ApiDown };
 
-/** Call the internal FastAPI service. Paths are always built by this app, never from user input. */
+/**
+ * Call the backend: Supabase (src/backend.js) when SUPABASE_URL is set, else the internal FastAPI service.
+ * Paths are always built by this app, never from user input.
+ */
 export async function api(path, { method = 'GET', body, token, ip } = {}) {
+  if (config.supabase) return handle(path, { method, body, token, ip });
   const headers = { 'x-service-token': config.serviceToken, accept: 'application/json' };
   if (body !== undefined) headers['content-type'] = 'application/json';
   if (token) headers.authorization = `Bearer ${token}`;

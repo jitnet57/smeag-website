@@ -14,6 +14,20 @@ export const config = {
   port: Number(env.PORT || 3000),
   apiUrl: env.API_URL || 'http://127.0.0.1:8000',
   serviceToken: secret('SMEAG_SERVICE_TOKEN'),
+  // When set, inquiries and /admin use Supabase directly (src/backend.js) instead of the FastAPI service.
+  supabase: env.SUPABASE_URL ? {
+    url: env.SUPABASE_URL.replace(/\/$/, ''),
+    serviceKey: secret('SUPABASE_SERVICE_ROLE_KEY'),
+  } : null,
+  // Optional e-mail notification for new inquiries (Supabase mode). Gmail: smtp.gmail.com, port 465, app password.
+  mail: {
+    host: env.SMTP_HOST || '',
+    port: Number(env.SMTP_PORT || 465),
+    user: env.SMTP_USER || '',
+    password: env.SMTP_PASSWORD || '',
+    from: env.MAIL_FROM || '',
+    to: env.MAIL_TO || '',
+  },
   cookieSecret: secret('COOKIE_SECRET'),
   // Number of reverse proxies in front of Node (Caddy = 1). 0 = trust nothing.
   trustProxy: Number(env.TRUST_PROXY || 0),

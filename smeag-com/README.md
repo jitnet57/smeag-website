@@ -108,3 +108,12 @@ DNS의 `smeag.com`, `www.smeag.com` A 레코드를 서버로 향하게 하면 Ca
 - 번역 메뉴는 Google 번역 프록시(translate.goog) 링크라 실제 도메인에서만 동작
 - 메일 알림용 SMTP 계정 (`.env`의 `SMEAG_SMTP_*`)
 - 여러 대로 확장할 경우 레이트리밋을 Redis로 이동
+
+## 문의 저장소: Supabase 모드 (smeag.com 운영 방식)
+
+`SUPABASE_URL`이 있으면 웹 서버가 FastAPI 대신 Supabase(`smeag-mocktest` 프로젝트)에 직접 저장합니다 (`web/src/backend.js`).
+
+- 테이블: `web_inquiries`(문의), `web_admin_users`(관리자, scrypt), `web_audit_log`(감사). RLS 켜짐, 정책 없음 → service_role 전용
+- 환경 변수: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (필수), `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASSWORD` `MAIL_FROM` `MAIL_TO` (메일 알림, 선택 — Gmail은 `smtp.gmail.com` / 465 / 앱 비밀번호)
+- 관리자 계정 만들기·비밀번호 재설정: `cd web && node --env-file=.env tools/create-admin.mjs <아이디>`
+- 확인: https://smeag.com/admin
