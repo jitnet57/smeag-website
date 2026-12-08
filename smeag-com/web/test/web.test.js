@@ -74,9 +74,10 @@ test('security headers on every page', async () => {
   assert.equal(res.status, 200);
   const csp = res.headers.get('content-security-policy');
   // script-src follows the host the request came in on (smeag.com, vercel.app alias, ...), not SITE_URL.
-  assert.ok(csp.includes(`script-src ${base}/static/js/;`), csp);
+  assert.ok(csp.includes(`script-src ${base}/static/js/ https://translate.google.com `), csp);
   assert.match(csp, /frame-ancestors 'none'/);
-  assert.doesNotMatch(csp, /unsafe-inline/);
+  // Inline styles are allowed for the Google Translate widget, inline/eval scripts never.
+  assert.doesNotMatch(csp.match(/script-src [^;]*/)[0], /unsafe/);
   assert.equal(res.headers.get('x-powered-by'), null);
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.match(res.headers.get('permissions-policy'), /camera=\(\)/);
@@ -214,7 +215,7 @@ test('site scripts and same-origin checks work on a second domain', async () => 
     r.end(body);
   });
   const page = await req({ path: '/', headers: { host: 'smeag.example:' + port } });
-  assert.ok(page.headers['content-security-policy'].includes(`script-src http://smeag.example:${port}/static/js/;`));
+  assert.ok(page.headers['content-security-policy'].includes(`script-src http://smeag.example:${port}/static/js/ `));
 
   // CSRF / chat same-origin checks compare Origin with the request's own host.
   const { requestOrigin } = await import('../src/config.js');

@@ -14,6 +14,12 @@ import { embed } from './routes/embed.js';
 import { pub } from './routes/public.js';
 import { redirects } from './routes/redirects.js';
 
+// Google Translate Element hosts (script, styles, images, XHR).
+// The sha256 is the small inline bootstrap the widget injects; if Google ever changes it the
+// Translate menu stops translating (CSP blocks it) — update the hash from the browser console error.
+const GOOGLE_TRANSLATE_INLINE = "'sha256-R6kjt5FwTd5vAw94Q08NLDZsSaGTzg4NsdIfKtECSp0='";
+const GOOGLE_TRANSLATE = ['https://translate.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com', 'https://www.gstatic.com'];
+
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 export function createApp() {
@@ -37,13 +43,15 @@ export function createApp() {
         defaultSrc: ["'self'"],
         // Only our own script folder: proxied legacy JS under /embed can never run on site pages.
         // Per request, so it works on every host the site answers on (smeag.com and the vercel.app alias).
-        scriptSrc: [(req) => `${requestOrigin(req)}/static/js/`],
-        styleSrc: ["'self'"],
-        imgSrc: ["'self'", 'data:'],
+        // Plus Google Translate Element (Translate menu, public/js/translate.js). It works on networks that block
+        // *.translate.goog, and it needs inline styles for its own UI.
+        scriptSrc: [(req) => `${requestOrigin(req)}/static/js/`, ...GOOGLE_TRANSLATE, GOOGLE_TRANSLATE_INLINE],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://www.gstatic.com', 'https://translate.googleapis.com'],
+        imgSrc: ["'self'", 'data:', ...GOOGLE_TRANSLATE, 'https://www.google.com', 'https://fonts.gstatic.com'],
         // Google Maps and YouTube (privacy-enhanced) embeds from the old pages, and our sandboxed sheet proxy.
-        frameSrc: ["'self'", 'https://www.google.com', 'https://www.youtube-nocookie.com'],
-        fontSrc: ["'self'"],
-        connectSrc: ["'self'"],
+        frameSrc: ["'self'", 'https://www.google.com', 'https://www.youtube-nocookie.com', 'https://translate.google.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        connectSrc: ["'self'", ...GOOGLE_TRANSLATE],
         // Chatbot voice: Hope mp3s from /static/voice, and AI answers read aloud (fetched, played from a blob: URL).
         mediaSrc: ["'self'", 'blob:'],
         formAction: ["'self'"],

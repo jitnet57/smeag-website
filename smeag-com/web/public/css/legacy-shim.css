@@ -57,3 +57,9 @@ body.mean-container header .main-menu, body.mean-container header .navbar-toggle
 
 /* Tuition / admission sheets now load lazily inside sandboxed frames */
 iframe[src^="/embed/"], iframe[data-legacy-src] { background: #fff; }
+
+/* Translate menu: Google Translate Element runs hidden; keep its banner/tooltips off the page */
+#google_translate_element, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt,
+iframe.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight, font font { background: none !important; box-shadow: none !important; }
