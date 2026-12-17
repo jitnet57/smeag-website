@@ -41,7 +41,7 @@ export const KNOWLEDGE = `# Organization
 - 1st CAPITAL (Cebu City): test-prep and business focus, official test center, Capitol area (government offices and hospitals, safe). Programs: ESL by Cambridge, TOEIC, TOEFL, IELTS, Business, Speaking Master, Family Program. Address: Emillio Osmena cor., Bataan St., Guadalupe, Cebu City 6000. Phone 02-586-8677, 63-32-520-9208.
 - 2nd ENCANTO (Mactan): beach campus for families and business students, 10 minutes from Mactan airport, EOP, pool and gym. Programs: Family Camp, ESL by Cambridge. Address: Datag Baybayon, Maribago, Lapu-Lapu City. Phone 070-8637-8688, 63-32-520-9208.
 - GLOBAL SCHOOL (Tarlac): DepEd-accredited international school (K-12), 24-hour supervised boarding school, 30 min from Clark airport / 2 hours from Manila airport. Programs: regular K-12, ESL/IELTS, Junior Camp, Family Camp. Address: Sitio Macapul, Brgy. San Roque, Bamban, Tarlac. Phone 070-4012-7601.
-- New campuses (Baydream/Beachfront IELTS campus in Lapu-Lapu, Pool Villas "SPARTA" campus): opening status is not confirmed — tell visitors to ask the admissions team.
+- New campuses (not open yet): 3rd campus BAYDREAM (IELTS campus, Tonggo Road, Lapu-Lapu City) opens in 2027; 4th campus POOL VILLAS ("SPARTA" campus) opens in 2030. Never call the 3rd campus "Beachfront". For exact dates, tell visitors to ask the admissions team.
 - Busan branch office (Korea counseling): KNN Tower #2203, 30 Centum seo-ro, Haeundae-gu, Busan. Phone 82-70-8628-8677.
 
 # Courses (45-minute classes)

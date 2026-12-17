@@ -30,8 +30,8 @@ CAMPUSES = [
         "courses": ["esl", "family-camp"],
     },
     {
-        "id": "baydream", "n": 3, "name": "Baydream (Beachfront)", "area": "Tonggo Road, Lapu-Lapu City",
-        "status": "Opening 2026", "tag": "IELTS for study and immigration",
+        "id": "baydream", "n": 3, "name": "Baydream", "area": "Tonggo Road, Lapu-Lapu City",
+        "status": "Opening 2027", "tag": "IELTS for study and immigration",
         "addr": "Tonggo Road, Lapu-Lapu City, 6015 Cebu", "tel": "070-8637-8688 / 63-32-520-9208",
         "intro": "The 3rd Campus will focus on raising IELTS pass rates for study and immigration. Working closely with "
                  "IDP, SMEAG runs an IELTS Resource Center with updated materials, teacher training, seminars and "
@@ -39,7 +39,7 @@ CAMPUSES = [
         "rules": [], "courses": ["ielts"],
     },
     {
-        "id": "poolvillas", "n": 4, "name": "Pool Villas (Sparta)", "area": "Cebu", "status": "Opening soon",
+        "id": "poolvillas", "n": 4, "name": "Pool Villas (Sparta)", "area": "Cebu", "status": "Opening 2030",
         "tag": "Spartan-style academic and living regulations",
         "addr": "Address to be confirmed", "tel": "63-32-520-9208",
         "intro": "The 4th Campus, known as the SPARTA Campus, will run a Spartan-style system with strict academic and "
