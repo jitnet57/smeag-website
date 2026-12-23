@@ -81,7 +81,18 @@ function cleanQuery(q) {
   return out;
 }
 
-function rewriteHtml(html, name) {
+// Agency lists must not show agencies' phone numbers: students contact SMEAG, not the agency.
+//   _kr: a PHONE column (header cell + every width=15% cell)
+//   _jp: a "TEL : ..." row under each agency
+function stripAgencyPhones(html) {
+  return html
+    .replace(/<th[^>]*>(?:(?!<th)[\s\S])*?PHONE[\s\S]*?<\/t[dh]>/gi, '')
+    .replace(/<td[^>]*width=["']?15%[^>]*>[\s\S]*?<\/td>/gi, '')
+    .replace(/<tr>\s*<td[^>]*>(?:<font[^>]*>)?\s*TEL\s*:[\s\S]*?<\/td>\s*<\/tr>/gi, '');
+}
+
+function rewriteHtml(html, name, path = '') {
+  if (name === 'smeadmin' && /^smeag_agency_/.test(path)) html = stripAgencyPhones(html);
   return html
     // upgrade CDN links and drop analytics; the frame stays sandboxed either way
     .replace(/(["'(])(?:https?:)?\/\/ajax\.googleapis\.com\//g, '$1https://ajax.googleapis.com/')
@@ -141,7 +152,7 @@ async function relay(req, res, next, name, path, { query, body, asset = false } 
     if (buf.length > 8_000_000) return res.status(502).end();
     const status = r.ok ? 200 : r.status === 404 ? 404 : 502;
     if (!asset) {
-      buf = Buffer.from(rewriteHtml(buf.toString('utf8'), name));
+      buf = Buffer.from(rewriteHtml(buf.toString('utf8'), name, path));
       return send(res, u, status, 'text/html; charset=utf-8', buf, true);
     }
     const type = assetType(path, upstreamType);
