@@ -115,9 +115,9 @@ export const QA = [
   {
     id: 'period', keywords: ['minimum', 'how long', 'period', 'weeks', 'extend', 'extension', 'hold', 'holding', '기간', '최소', '연장', '홀딩', '몇주'],
     ko: { q: '최소 등록 기간과 연장, 홀딩은 어떻게 되나요?',
-      a: '최소 등록 기간은 4주입니다. 연장은 졸업 4주 전에 신청하시고, 연장 시작 2주 전까지 납부하시면 됩니다. 홀딩은 남은 기간이 4주 이상일 때 가능하고, 2주가 차감되며 6개월 안에 다시 등록하셔야 해요. 자세한 일정은 INQUIRE NOW로 문의해 주세요.' },
+      a: "최소 등록 기간은 4주입니다. 연장은 졸업 2주 전까지 신청하시고, 연장 수업 시작 1주 전까지 납부하셔야 하며, 미납 시 자동으로 취소돼요. 홀딩은 남은 기간이 4주 이상일 때 가능하고, 2주가 차감되며 6개월 안에 다시 등록하셔야 해요. 자세한 일정은 INQUIRE NOW로 문의해 주세요." },
     en: { q: 'What is the minimum stay, and can I extend or hold?',
-      a: 'The minimum enrollment is 4 weeks. To extend, apply 4 weeks before graduation and pay 2 weeks before the extension starts. Holding is possible when 4 or more weeks remain; 2 weeks are deducted, and you must re-enroll within 6 months. For your exact schedule, please contact us through INQUIRE NOW.' },
+      a: "The minimum enrollment is 4 weeks. To extend, apply at least 2 weeks before graduation and pay at least 1 week before the extension starts, or it is cancelled automatically. Holding is possible when 4 or more weeks remain; 2 weeks are deducted, and you must re-enroll within 6 months. For your exact schedule, please contact us through INQUIRE NOW." },
   },
   {
     id: 'arrival', keywords: ['airport', 'pickup', 'pick up', 'arrive', 'arrival', '공항', '픽업', '도착', '마중'],
@@ -136,9 +136,9 @@ export const QA = [
   {
     id: 'guarantee', keywords: ['guarantee', '보장', '점수보장', 'score guarantee'],
     ko: { q: '점수 보장 프로그램이 있나요?',
-      a: 'IELTS와 TOEFL에 점수 보장 프로그램이 있습니다. 지정 입학일에 12주 이상 등록하고, 출석률 100%, 센터 거주 조건을 지키면, 공인 점수가 목표에 못 미칠 경우 목표 달성까지 수업이 무료예요. 기숙사비와 생활비는 학생 부담이고, 경고 3회 이상이면 제외됩니다. TOEIC 보장 프로그램은 현재 운영하지 않아요.' },
+      a: "IELTS, TOEFL, TOEIC 점수반에 점수 보장 프로그램이 있습니다. 지정 입학일에 한 코스를 12주 이상 등록하고 센터에 거주하면서, 정규 수업, 첫 4주 스파르타, 주간 모의시험에 100% 출석하고 지각과 경고 없이 지내면, 공인 점수가 목표에 못 미칠 경우 목표 달성까지 수업료가 무료예요. 결석이나 지각, 경고가 한 번이라도 있거나 코스를 바꾸면 혜택이 없어지고, 기숙사비와 생활비는 학생 부담입니다. 자세한 조건은 INQUIRE NOW로 문의해 주세요." },
     en: { q: 'Do you have a score guarantee program?',
-      a: 'Yes, for IELTS and TOEFL. If you enroll for 12 weeks or more on a designated start date, keep 100% attendance and live on campus, classes are free until you reach your target if your official score falls short. Dorm and living costs are paid by the student, and students with 3 or more warnings are excluded. The TOEIC guarantee is currently not offered.' },
+      a: "Yes, for the IELTS, TOEFL and TOEIC score courses. Enroll for 12 weeks or more in one course on a designated start date and live on campus. With 100% attendance in regular classes, Sparta in the first 4 weeks and every weekly mock test, and no lateness or warnings, tuition is free until you reach your target if your official score falls short. A single absence, lateness or warning, or a course change, ends the guarantee, and dorm and living costs are paid by the student. For details, please ask us through INQUIRE NOW." },
   },
   {
     id: 'rules', keywords: ['curfew', 'rule', 'rules', 'eop', 'english only', 'warning', '통금', '규정', '규칙', '경고', '외출'],
