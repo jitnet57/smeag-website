@@ -28,6 +28,8 @@
   let lang = store.get('smeagChatLang') || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
   let voice = store.get('smeagChatVoice') !== 'off';
   let items = [];
+  let cats = [];        // [{ id, ko, en }] tabs over the quick questions
+  let cat = store.get('smeagChatCat') || '';
   let ttsAvailable = false;
   const history = [];   // [{ role, text }]
   const audio = new Audio();
@@ -99,6 +101,8 @@
   const log = el('div', 'smc-log');
   log.setAttribute('aria-live', 'polite');
   const quickTitle = el('div', 'smc-qt');
+  const tabs = el('div', 'smc-tabs');
+  tabs.setAttribute('role', 'tablist');
   const chips = el('div', 'smc-chips');
   const form = el('form', 'smc-form');
   const input = el('input', 'smc-input');
@@ -110,7 +114,7 @@
   form.append(input, send);
   const foot = el('a', 'smc-foot');
   foot.href = '/contact-us/contact';
-  panel.append(head, log, quickTitle, chips, form, foot);
+  panel.append(head, log, quickTitle, tabs, chips, form, foot);
   root.append(panel, fab);
 
   function addMsg(role, text, msg) {
@@ -128,9 +132,23 @@
     return b;
   }
 
+  function renderTabs() {
+    tabs.textContent = '';
+    if (!cats.some((c) => c.id === cat)) cat = cats[0]?.id || '';
+    for (const c of cats) {
+      const b = el('button', 'smc-tab', c[lang]);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(c.id === cat));
+      b.addEventListener('click', () => { cat = c.id; store.set('smeagChatCat', cat); renderChips(); });
+      tabs.appendChild(b);
+    }
+  }
   function renderChips() {
+    renderTabs();
     chips.textContent = '';
     for (const it of items) {
+      if (cat && it.cat && it.cat !== cat) continue;
       const c = el('button', 'smc-chip', it[lang].q);
       c.type = 'button';
       c.addEventListener('click', () => askQuick(it));
@@ -222,6 +240,7 @@
     renderText();
     fetch('/chat/qa').then((r) => r.json()).then((d) => {
       items = d.items || [];
+      cats = d.cats || [];
       ttsAvailable = !!d.tts;
       renderChips();
     }).catch(() => { /* widget still works for typed questions */ });

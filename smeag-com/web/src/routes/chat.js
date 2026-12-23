@@ -8,7 +8,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
-import { KNOWLEDGE, QA, SYSTEM_PROMPT, matchQa } from '../chatbot/knowledge.js';
+import { KNOWLEDGE, QA, QA_CATS, SYSTEM_PROMPT, matchQa } from '../chatbot/knowledge.js';
 import { RED_DIARY } from '../chatbot/red-diary.js';
 import { config, requestOrigin } from '../config.js';
 
@@ -78,8 +78,9 @@ chat.use(express.json({ limit: '16kb' }));
 chat.get('/qa', (req, res) => {
   res.json({
     ai: aiOn(), tts: ttsOn(),
+    cats: QA_CATS,
     items: QA.map((q) => ({
-      id: q.id,
+      id: q.id, cat: q.cat,
       ko: { ...q.ko, audio: audioUrl(q.id, 'ko') },
       en: { ...q.en, audio: audioUrl(q.id, 'en') },
     })),
