@@ -9,6 +9,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { KNOWLEDGE, QA, SYSTEM_PROMPT, matchQa } from '../chatbot/knowledge.js';
+import { RED_DIARY } from '../chatbot/red-diary.js';
 import { config, requestOrigin } from '../config.js';
 
 const MODEL = process.env.CHATBOT_MODEL || 'claude-opus-5-5';
@@ -63,7 +64,7 @@ async function askClaude(question, history) {
     fallbacks: 'default',
     output_config: { effort: 'low' },
     // Guideline + knowledge base never change between requests: cached prefix.
-    system: [{ type: 'text', text: `${SYSTEM_PROMPT}\n\n<knowledge_base>\n${KNOWLEDGE}\n</knowledge_base>`, cache_control: { type: 'ephemeral' } }],
+    system: [{ type: 'text', text: `${SYSTEM_PROMPT}\n\n<knowledge_base>\n${KNOWLEDGE}\n\n${RED_DIARY}\n</knowledge_base>`, cache_control: { type: 'ephemeral' } }],
     messages: [...history, { role: 'user', content: question }],
   });
   if (response.stop_reason === 'refusal') return null;
